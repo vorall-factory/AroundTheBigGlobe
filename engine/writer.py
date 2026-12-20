@@ -7,8 +7,8 @@ from . import plain
 from .gemini import ask
 
 PROMPT = """You write the daily video for the YouTube travel channel "{channel}": an EDUCATIONAL travel channel -
-cheap places to retire or move abroad, the best countries for African Americans and Black expats, hidden tribes
-and cultures, and things people don't know about the world.
+the cheapest and best places to retire, live or move abroad, hidden tribes and cultures, and things people don't
+know about the world.
 Style: one warm, friendly American narrator talking to ONE viewer ("you") like a well-travelled friend who did the
 homework. Real footage of the places on screen, and ONE caption per scene (a short line from what he says, with
 1-3 key words underlined in gold).
@@ -40,8 +40,9 @@ RULES (never break them)
   and say once that prices change. Visa rules: describe simply and tell viewers to check the official embassy site.
   If you are not sure of a fact, leave it out or keep it general. Never invent statistics, laws or quotes.
 - Fair and honest: every place has good and bad sides - say both (safety, scams, healthcare, racism, bureaucracy).
-- Black American and African American topics: speak with warmth and respect; share how Black travellers and expats
-  describe their experience, both welcome and racism, without stereotypes about any country or group.
+- If a video is about how a place treats a specific group (e.g. Black travellers, women, retirees, families), speak
+  with warmth and respect; share how people from that group describe their experience, the welcome and the
+  problems, without stereotypes about any country or group.
 - Tribes and cultures: dignity first. Real facts from anthropology and the people's own voices; no mocking, no
   "primitive", "savage" or "weird"; explain WHY a custom exists and what it means to them. Uncontacted peoples
   (e.g. the Sentinelese): explain why outsiders must stay away (disease can kill them; it is illegal to go there).
@@ -71,7 +72,7 @@ RULES (never break them)
 
 ALSO WRITE
 - title: max 65 characters, curiosity + a clear promise (e.g. "10 Cheapest Countries to Retire on $1,500 a Month",
-  "Why So Many Black Americans Are Moving to Ghana", "The Tribe Where Women Run Everything"). No clickbait lies.
+  "The Best Countries to Retire Overseas", "The Tribe Where Women Run Everything"). No clickbait lies.
 - place: the main place of the whole video ("" if many).
 - Never use emoji or the characters < and > anywhere (the font can't draw emoji; YouTube rejects < >).
 - thumbnail (OWNER RULE: it must STOP THE SCROLL - impossible to ignore, never explicit):

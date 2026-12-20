@@ -61,8 +61,8 @@ def research(topic: dict, model: str = "gemini-flash-latest") -> str:
          "Search the web and list the key facts a viewer needs, as short bullet points, with sources' years:\n"
          "- for each place: where it is, typical monthly costs in US dollars (rent, food, transport, healthcare), "
          "visa or residency options for Americans in simple words, safety, climate, healthcare quality;\n"
-         "- for Black American / African American angles: what Black expats report (welcome and racism), "
-         "programs such as Ghana's Right of Abode, communities that exist;\n"
+         "- if the topic is about a specific group of people (retirees, families, Black travellers, women...): what "
+         "people from that group report, programs made for them, communities that exist;\n"
          "- for tribes and cultures: where they live, population, customs and the reasons behind them, current "
          "situation, laws protecting them.\nOnly facts found in sources. Keep it under 700 words.")
     for m in dict.fromkeys([model, "gemini-flash-latest", "gemini-flash-lite-latest"]):

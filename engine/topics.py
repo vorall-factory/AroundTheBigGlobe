@@ -1,6 +1,6 @@
 """Finds today's topic.
 
-1. Searches YouTube for travel videos in the niche (retire abroad, Black expats, tribes, hidden facts) and keeps
+1. Searches YouTube for travel videos in the niche (live/retire abroad, tribes, hidden facts) and keeps
    those with 1,000,000+ views (OWNER RULE: learn from million-view videos).
 2. Gemini picks ONE topic for today that people clearly want - a similar subject, never a copy of someone's
    video and never a repeat of what this channel already covered.
@@ -12,8 +12,8 @@ import datetime as dt
 from .gemini import ask
 
 PROMPT = """You are the head of content for the YouTube channel "{channel}": an educational travel channel about
-cheap places to retire or move abroad, the best countries for African Americans and Black expats, hidden tribes and
-cultures, and things people don't know about the world. One warm American narrator, real footage of the places.
+the cheapest and best places to retire, live or move abroad, hidden tribes and cultures, and things people don't
+know about the world. One warm American narrator, real footage of the places.
 
 Pillars (keep the channel balanced across them):
 {pillars}
@@ -29,7 +29,7 @@ year - but never copy a title, script or structure:
 {popular}
 
 Pick ONE topic for today's ~{minutes}-minute video. It must:
-- match a subject proven by the million-view videos above (money abroad, where to move, Black expat life, tribes,
+- match a subject proven by the million-view videos above (money abroad, where to move or retire, tribes,
   surprising places and facts),
 - be specific and clickable (a number, a place, a price, a surprise),
 - be something that can be told with TRUE, checkable facts,
@@ -41,17 +41,16 @@ Return JSON:
   "inspired_by": ["video id", "..."], "why_now": "..."}}
 """
 
-PILLAR_SHORT = ["Retire abroad", "Black expat life", "Tribes & cultures", "Did you know"]
+PILLAR_SHORT = ["Live abroad", "Tribes & cultures", "Did you know"]
 
 
-_PILLAR_WORDS = [("Black expat life", ["black", "african american", "african-american", "ghana", "melanin", "racism"]),
-                 ("Tribes & cultures", ["tribe", "tribal", "indigenous", "culture", "people who", "village", "uncontacted"]),
-                 ("Retire abroad", ["retire", "cheap", "cost", "move", "live", "expat", "$", "budget", "visa"]),
+_PILLAR_WORDS = [("Tribes & cultures", ["tribe", "tribal", "indigenous", "culture", "people who", "village", "uncontacted"]),
+                 ("Live abroad", ["retire", "cheap", "cost", "move", "live", "expat", "$", "budget", "visa", "countr"]),
                  ("Did you know", ["did you know", "fact", "secret", "strange", "law", "never", "hidden"])]
 
 
 def pillar_name(raw: str) -> str:
-    """Gemini's pillar text -> one of the 4 fixed names (keeps balance counts clean)."""
+    """Gemini's pillar text -> one of the 3 fixed names (keeps balance counts clean)."""
     r = str(raw or "").strip()
     for p in PILLAR_SHORT:
         if r.lower() == p.lower():

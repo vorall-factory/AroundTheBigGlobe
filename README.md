@@ -1,14 +1,14 @@
 # Around the Big Globe (engine on DFZ-Supercharged)
 
-Educational travel channel: cheap places to retire or move abroad, the best countries for African Americans and
-Black expats, hidden tribes and cultures, and things people don't know about the world.
+Educational travel channel: the cheapest and best places to retire, live or move abroad, hidden tribes and cultures,
+and things people don't know about the world.
 
 **Every day:** a 10-15 minute video at 5:00 AM New York + a Short 2 hours later, made the evening before (8:47 PM).
 
 ## How a video is made
 1. **Topic** - searches YouTube for travel videos with **1,000,000+ views** and picks a similar subject (never a copy, never a repeat).
 2. **Fact research** - Gemini checks costs, visas and facts with Google Search before writing.
-3. **Script** - warm American narrator (Kokoro "am_michael"), easy words, honest pros and cons, tribes told with dignity.
+3. **Script** - warm American narrator (Kokoro "am_michael"), easy words, honest pros and cons, every people told with dignity.
 4. **Pictures** - every scene tries, in order: Pixabay video clip of the place -> Pixabay photo -> Flux picture
    (own Cloudflare account) -> map / number card / globe drawn by code. A video is never stopped for a missing picture.
    No clip or photo is used in two videos. Pixabay results must be tagged with the right place.
