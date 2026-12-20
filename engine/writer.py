@@ -36,6 +36,9 @@ RULES (never break them)
 - TRUE FACTS ONLY. Money: give rounded ranges in US dollars ("about $500 to $700 a month")
   and say once that prices change. Visa rules: describe simply and tell viewers to check the official embassy site.
   If you are not sure of a fact, leave it out or keep it general. Never invent statistics, laws or quotes.
+- Amazing numbers (records, "the only", "the most", breath-holding, ages, distances): give the typical, measured
+  number scientists or official sources report, and call legends and rumours what they are ("some stories say...,
+  but scientists measured about..."). The title and thumbnail must never promise more than the script proves.
 - Fair and honest: every place has good and bad sides - say both (safety, scams, healthcare, racism, bureaucracy).
 - If a video is about how a place treats a specific group (e.g. Black travellers, women, retirees, families), speak
   with warmth and respect; share how people from that group describe their experience, the welcome and the
@@ -58,7 +61,7 @@ RULES (never break them)
   Things stock sites really have: skylines, streets, markets, food, beaches, mountains, nature, buses, people walking.
 - backup: 2-3 broader words if the search finds nothing (e.g. "colombia city", "west africa market", "andes lake").
 - image: if no footage exists, one photorealistic picture to make instead (15-40 words): subject, place, light,
-  camera angle. People shown with dignity. NEVER ask for text, signs or logos. No real famous people.
+  camera angle. People shown with dignity and accurately (their real clothing, boats, homes and tools). NEVER ask for text, signs or logos. No real famous people.
 - visual: "footage" for most scenes; "map" when the scene says WHERE a place is (once per place, usually its first
   scene); "card" when the scene gives 3+ numbers (a monthly budget, rent vs food vs transport) - at most 1 card
   per section.
@@ -77,7 +80,9 @@ ALSO WRITE
   "THEY LEFT THE USA", "NO ONE GOES HERE", "WOMEN RULE HERE". Everyday words. The highlight = the 1-2 strongest words.
   place: the place it shows. search: 2-4 words for a stunning real photo of it (e.g. "medellin city view").
   image: a stunning photorealistic picture of it, bright and colourful, a clear subject on the RIGHT side
-  (the words go on the left).
+  (the words go on the left). Show people and places accurately: a traditional people with their real clothing,
+  boats, homes and tools (e.g. free divers with simple wooden goggles, never scuba gear), never a costume or a
+  modern tourist look unless the story is about that.
 - short: a stand-alone 40-55 second vertical Short with the most surprising fact from the video (95-125 words in
   5-8 scenes), a strong hook in the first sentence, ending with a line that makes people want the full video.
   Same scene fields (layout ignored). Its title: max 70 characters.

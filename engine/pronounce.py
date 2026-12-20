@@ -48,12 +48,24 @@ LEXICON = {
     "Algarve": "ælɡˈɑɹv", "Ljubljana": "ljˌublijˈɑnə", "Krakow": "kɹˈɑkʊf",
 }
 
-VOWELS = set("æɑəɛɪiuʊʌɔɜaeoAIOWYᵊ")
+VOWELS = set("æɑəɛɪiuʊʌɔɜAIOWYᵊ")
 ALLOWED = VOWELS | set("bdfɡhjklmnŋpɹstʃθðvwzʒʤʧɾʔ ˈˌː")
 
 
 def _plain(s: str) -> str:
     return unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode()
+
+
+_IPA = [("eɪ", "A"), ("aɪ", "I"), ("oʊ", "O"), ("əʊ", "O"), ("aʊ", "W"), ("ɔɪ", "Y"), ("ɝ", "ɜɹ"), ("ɚ", "əɹ"),
+        ("r", "ɹ"), ("g", "ɡ"), ("ɫ", "l"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("e", "A"), ("o", "O"), ("a", "ɑ")]
+
+
+def normalise(phon: str) -> str:
+    """Plain IPA (what Gemini often writes) -> Kokoro's American sound symbols: eɪ->A, aɪ->I, oʊ->O, aʊ->W..."""
+    p = str(phon or "").strip().strip("/").replace("'", "ˈ").replace(".", "")
+    for a, b in _IPA:
+        p = p.replace(a, b)
+    return p
 
 
 def valid(phon: str) -> bool:
@@ -78,8 +90,9 @@ def apply(text: str, extra: dict | None = None) -> str:
         return text
     lex = dict(LEXICON)
     for k, v in (extra or {}).items():
+        v = normalise(v)
         if valid(v):
-            lex.setdefault(_plain(k).strip(), str(v).strip().strip("/"))
+            lex.setdefault(_plain(k).strip(), v)
     by_plain = {k.lower(): v for k, v in lex.items()}
     plain = _plain(text)
     if len(plain) != len(text):                           # rare symbols dropped: fall back to matching the text as is
@@ -125,7 +138,9 @@ def from_script(script: dict, ask, model: str) -> dict:
         for item in (out or {}).get("names") or []:
             if not isinstance(item, dict):
                 continue
-            name, snd = str(item.get("name") or "").strip(), str(item.get("sounds") or "").strip().strip("/")
+            name, snd = str(item.get("name") or "").strip(), normalise(item.get("sounds"))
+            if any(ch.isdigit() for ch in name):          # codes like "PDE10A": read them normally
+                continue
             if name and _plain(name).lower() not in known and valid(snd) and name.lower() in text.lower():
                 found[name] = snd
         print(f"[pronounce] {len(found)} extra names checked: " + ", ".join(f"{k}={v}" for k, v in list(found.items())[:12]))
