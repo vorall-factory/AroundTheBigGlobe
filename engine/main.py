@@ -19,7 +19,8 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import footage, google_io, topics, video, writer
+from . import footage, google_io, pronounce, topics, video, voices, writer
+from .gemini import ask
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -257,6 +258,11 @@ def run(args) -> int:
         writer.make_plain(script, cfg, model)
         script["plain_checked"] = True
         write(f"draft_{day}.json", script)
+    if "pronounce" not in script:                 # OWNER RULE: every city, country and people said properly
+        script["pronounce"] = pronounce.from_script(script, ask, model)
+        write(f"draft_{day}.json", script)
+    voices.EXTRA_SOUNDS.clear()
+    voices.EXTRA_SOUNDS.update(script.get("pronounce") or {})
 
     video.USED.clear()
     video.USED.update(state.get("used_media") or [])         # OWNER RULE: no clip or photo used in two videos

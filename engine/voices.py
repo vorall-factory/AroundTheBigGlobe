@@ -1,4 +1,4 @@
-"""Narration with Kokoro (free, runs on the CPU). The narrator is Kokoro's American voice "am_michael" (set in config.yaml).
+"""Narration with Kokoro (free, runs on the CPU). The narrator is Kokoro's American voice "am_echo" (set in config.yaml).
 
 speak(text) -> audio float32 @ 24 kHz
 Without Kokoro installed (local previews) it returns silence of the right length, so the rest still runs.
@@ -78,8 +78,14 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def speak(text: str, voice: str = "am_michael", speed: float = 1.0) -> np.ndarray:
+EXTRA_SOUNDS: dict = {}          # this script's extra name sounds (set by main.py from pronounce.from_script)
+
+
+def speak(text: str, voice: str = "am_echo", speed: float = 1.0) -> np.ndarray:
     text = clean(text)
+    if str(voice).startswith(("am_", "af_")):             # OWNER RULE: places said properly (American voices)
+        from . import pronounce
+        text = pronounce.apply(text, EXTRA_SOUNDS)
     if not available():
         n = int(SR * (len(text.split()) * 60 / 160 / speed + 0.2))
         return np.zeros(n, np.float32)
