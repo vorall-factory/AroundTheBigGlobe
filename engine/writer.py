@@ -102,6 +102,9 @@ Return JSON:
 """
 
 
+RULES_VERSION = 2          # raise this whenever the writing rules change: older saved drafts are written again
+
+
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]")
 
 
@@ -229,6 +232,7 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     if not best:
         raise RuntimeError("Gemini did not write a usable script (3 tries)")
     best["topic"] = topic
+    best["rules_v"] = RULES_VERSION
     best["plan"] = {"minutes": minutes}
     best["words"] = words(best)
     return best

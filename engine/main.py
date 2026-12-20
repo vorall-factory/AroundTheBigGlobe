@@ -239,6 +239,9 @@ def run(args) -> int:
     print(f"[engine] video for {slot.astimezone(tz):%a %b %d %I:%M %p}")
 
     script = None if args.rewrite else read(f"draft_{day}.json", None)
+    if isinstance(script, dict) and script.get("sections") and script.get("rules_v") != writer.RULES_VERSION:
+        print("[engine] saved draft was written under older rules - writing it again")
+        script = None
     if not (isinstance(script, dict) and script.get("sections")):
         yt_search = google_io.YouTube(YT_SECRET) if os.environ.get(YT_SECRET) else None
         popular = topics.gather(yt_search, cfg, len(history)) if yt_search else []
