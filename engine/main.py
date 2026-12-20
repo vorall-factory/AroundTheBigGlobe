@@ -174,16 +174,8 @@ def check(cfg: dict, model: str) -> int:
             raise RuntimeError("no Pixabay results (check PIXABAY_API_KEY) - videos would use Flux and drawings")
         return f"Pixabay working (Medellin: {'video clip' if clip else 'no clip'}, {'photo' if pic else 'no photo'})"
 
-    def research():
-        from .gemini import research as r
-        notes = r({"topic": "Cost of living in Medellin, Colombia", "angle": "monthly budget for a retiree"})
-        if not notes:
-            raise RuntimeError("Gemini Google Search research did not answer - scripts would keep numbers general")
-        return f"fact research working ({len(notes.split())} words)"
-
     step("Channel playlist", playlist)
     step("Gemini", gemini)
-    step("Gemini fact research (Google Search)", research)
     step("Pixabay footage", pixabay)
     step("Cloudflare Flux backup pictures", cloudflare)
     ok = all(r[0] for r in results)

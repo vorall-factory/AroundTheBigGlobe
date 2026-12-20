@@ -18,7 +18,7 @@ THE ANGLE: {angle}
 WHAT THE VIEWER WANTS TO KNOW: {question}
 Popular videos that prove the demand (inspiration only, never copy them): {examples}
 
-RESEARCH NOTES (checked today with Google Search - prefer these facts and numbers over your memory):
+RESEARCH NOTES:
 {research}
 
 Write a ~{minutes}-minute video: {words_lo}-{words_hi} words of narration in total, split into {scenes_lo}-{scenes_hi} scenes.
@@ -198,9 +198,9 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
     wpm = 145
     ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
-    from .gemini import research
-    notes = research(topic)
-    prompt = PROMPT.format(research=notes or "(no notes today - use only facts you are sure of, keep numbers as ranges)",
+    # Fact research with Google Search is OFF: it needs a paid Gemini plan (owner is on the free plan).
+    # The writer uses only facts it is sure of and gives money as rounded ranges (see RULES).
+    prompt = PROMPT.format(research="(none - use only facts you are sure of, keep numbers as rounded ranges)",
                            plain_rule=plain.RULE, channel=cfg["channel"]["name"], topic=topic["topic"],
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
