@@ -67,11 +67,17 @@ def research(topic: dict, model: str = "gemini-flash-latest") -> str:
          "situation, laws protecting them.\nOnly facts found in sources. Keep it under 700 words.")
     for m in dict.fromkeys([model, "gemini-flash-latest", "gemini-flash-lite-latest"]):
         try:
-            r = requests.post(URL.format(model=m), params={"key": key}, timeout=180, json={
-                "contents": [{"parts": [{"text": q}]}],
-                "tools": [{"google_search": {}}],
-                "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096}})
+            for attempt in range(4):                    # Google Search has a per-minute limit: wait and try again
+                r = requests.post(URL.format(model=m), params={"key": key}, timeout=180, json={
+                    "contents": [{"parts": [{"text": q}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096}})
+                if r.status_code not in (429, 500, 503) or attempt == 3:
+                    break
+                print(f"[research] {m}: busy ({r.status_code}) - waiting {30 * (attempt + 1)} s")
+                time.sleep(30 * (attempt + 1))
             if r.status_code in (404, 400):
+                print(f"[research] {m}: {r.status_code} {r.text[:200]}")
                 continue
             r.raise_for_status()
             parts = r.json()["candidates"][0]["content"]["parts"]

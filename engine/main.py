@@ -117,7 +117,8 @@ def check(cfg: dict, model: str) -> int:
 
     def yt():
         ch = google_io.YouTube(YT_SECRET).channel()["snippet"]["title"]
-        if ch.strip().lower() != cfg["channel"]["name"].lower():
+        squash = lambda t: "".join(c for c in str(t).lower() if c.isalnum())     # "AroundTheBigGlobe" == "Around the Big Globe"
+        if squash(ch) != squash(cfg["channel"]["name"]):
             raise RuntimeError(f"the token opens the channel '{ch}', not '{cfg['channel']['name']}'. "
                                "Make YT_REFRESH_TOKEN again with Around the Big Globe selected.")
         return f"channel '{ch}'"
