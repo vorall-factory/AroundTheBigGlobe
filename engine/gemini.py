@@ -51,8 +51,10 @@ def ask(prompt: str, model: str = "gemini-flash-latest", temperature: float = 1.
     return None
 
 
-def look(prompt: str, images: list[bytes], model: str = "gemini-flash-latest") -> dict | None:
-    """Gemini LOOKS at pictures (JPEG bytes) and answers in JSON. None if it can't answer. Never raises."""
+def look(prompt: str, images: list[bytes], model: str = "gemini-flash-lite-latest") -> dict | None:
+    """Gemini LOOKS at pictures (JPEG bytes) and answers in JSON. None if it can't answer. Never raises.
+    Uses the 'lite' model first: it has a much bigger free daily allowance, so ~20 footage checks a day never
+    eat into the allowance the writing steps (and the other channels sharing the key) need."""
     import base64
     key = os.environ.get("GEMINI_API_KEY")
     if not key or not images:
@@ -61,7 +63,7 @@ def look(prompt: str, images: list[bytes], model: str = "gemini-flash-latest") -
     for i, b in enumerate(images):
         parts.append({"text": f"PICTURE {i}:"})
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}})
-    for m in dict.fromkeys([model, "gemini-flash-latest", "gemini-flash-lite-latest"]):
+    for m in dict.fromkeys([model, "gemini-flash-latest"]):
         for attempt in range(3):
             try:
                 r = requests.post(URL.format(model=m), params={"key": key}, timeout=180, json={

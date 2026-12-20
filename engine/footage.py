@@ -261,7 +261,7 @@ def _strict_tags_ok(tags: str, scene: dict, words: list[str]) -> bool:
     return not subj or any(f" {w}" in t for w in subj)
 
 
-def _candidates(scene: dict, used: set, per_kind: int = 3) -> list[dict]:
+def _candidates(scene: dict, used: set, per_kind: int = 2) -> list[dict]:
     """Top unused Pixabay results for a scene (clips first), with small preview pictures - nothing big downloaded."""
     words = place_words(scene.get("place", ""))
     out = []
@@ -380,7 +380,7 @@ def _fetch(c: dict) -> Media | None:
     return Media("photo", im, "", f"photo: {c['tags']}", c["pid"], c["tags"].split(", "))
 
 
-def for_scenes(scenes: list[dict], used: set, seed0: int = 0, batch_size: int = 5) -> list[Media]:
+def for_scenes(scenes: list[dict], used: set, seed0: int = 0, batch_size: int = 7) -> list[Media]:
     """Pictures for all scenes, with the relevance guardrail. Never raises; every scene gets a picture."""
     out: list = [None] * len(scenes)
     todo = []
