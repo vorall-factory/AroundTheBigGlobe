@@ -8,7 +8,7 @@ and things people don't know about the world.
 ## How a video is made
 1. **Topic** - searches YouTube for travel videos with **1,000,000+ views** and picks a similar subject (never a copy, never a repeat).
 2. **Facts** - only facts the writer is sure of; money as rounded ranges and "prices change".
-3. **Script** - warm American narrator (Kokoro "am_michael"), easy words, honest pros and cons, every people told with dignity.
+3. **Script** - warm American narrator (Kokoro "am_echo"), easy words, honest pros and cons, every people told with dignity.
 4. **Pictures** - every scene tries, in order: Pixabay video clip of the place -> Pixabay photo -> Flux picture
    (own Cloudflare account) -> map / number card / globe drawn by code. A video is never stopped for a missing picture.
    No clip or photo is used in two videos. Pixabay results must be tagged with the right place.
