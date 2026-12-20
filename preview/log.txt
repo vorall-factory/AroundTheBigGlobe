@@ -1,0 +1,21 @@
+[engine] video for Mon Dec 21 05:00 AM
+[writer] draft 1: "The Ocean Nomads Who Can Hold Their Breath for 10 Minutes" - 1439 words, 70 scenes, short 7 scenes
+[plain] main video: reading level 8.0 -> 5.5 (51 of 52 hard lines rewritten)
+[plain] Short: reading level 7.3 -> 6.5 (3 of 3 hard lines rewritten)
+[plain] description: reading level 12.1 -> 3.6 (1 of 1 hard lines rewritten)
+[pronounce] 8 extra names checked: Bajau Laut=bəhˈaʊ lˈaʊt, Bajau=bəhˈaʊ, Malaysia=məlˈeɪʒə, Indonesia=ˌɪndəwˈiʒə, Philippines=fˈɪləpinz, lepa-lepa=lˈɛpə lˈɛpə, Melissa Ilardo=məlˈɪsə ɪlˈɑɹdoʊ, PDE10A=pdi tɛn eɪ
+[footage] scene 1/10: clip (1 unrelated clip/photo rejected)
+[footage] scene 3/10: clip (1 unrelated clip/photo rejected)
+[footage] scene 6/10: photo (2 unrelated clip/photo rejected)
+[footage] scene 7/10: photo (1 unrelated clip/photo rejected)
+[footage] scene 8/10: clip (1 unrelated clip/photo rejected)
+[footage] scene 10/10: photo (1 unrelated clip/photo rejected)
+[footage] pictures: 3 clip, 3 photo, 1 flux, 7 unrelated clips/photos rejected (Flux {'asked': 1, 'failed': 0, 'disabled': False})
+[thumbnail] Pixabay photo did not fit the video - skipped
+[footage] scene 1/7: clip (2 unrelated clip/photo rejected)
+[footage] scene 2/7: photo
+[footage] scene 4/7: photo (1 unrelated clip/photo rejected)
+[footage] scene 5/7: clip (2 unrelated clip/photo rejected)
+[footage] scene 7/7: flux
+[footage] pictures: 5 clip, 6 photo, 2 flux, 12 unrelated clips/photos rejected (Flux {'asked': 3, 'failed': 0, 'disabled': False})
+[engine] dry run done: out/video_2026-12-21.mp4 (1.5 min)
