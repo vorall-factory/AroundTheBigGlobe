@@ -51,45 +51,6 @@ def ask(prompt: str, model: str = "gemini-flash-latest", temperature: float = 1.
     return None
 
 
-def research(topic: dict, model: str = "gemini-flash-latest") -> str:
-    """Fact notes for today's topic, checked with Google Search (Gemini grounding), so costs, visas and facts are
-    current. Returns plain text, or "" if search is unavailable (the writer then keeps numbers general). Never raises."""
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key or not isinstance(topic, dict):
-        return ""
-    q = (f"Research notes for a YouTube travel video: \"{topic.get('topic', '')}\" - {topic.get('angle', '')}\n"
-         "Search the web and list the key facts a viewer needs, as short bullet points, with sources' years:\n"
-         "- for each place: where it is, typical monthly costs in US dollars (rent, food, transport, healthcare), "
-         "visa or residency options for Americans in simple words, safety, climate, healthcare quality;\n"
-         "- if the topic is about a specific group of people (retirees, families, Black travellers, women...): what "
-         "people from that group report, programs made for them, communities that exist;\n"
-         "- for tribes and cultures: where they live, population, customs and the reasons behind them, current "
-         "situation, laws protecting them.\nOnly facts found in sources. Keep it under 700 words.")
-    for m in dict.fromkeys([model, "gemini-flash-latest", "gemini-flash-lite-latest"]):
-        try:
-            for attempt in range(4):                    # Google Search has a per-minute limit: wait and try again
-                r = requests.post(URL.format(model=m), params={"key": key}, timeout=180, json={
-                    "contents": [{"parts": [{"text": q}]}],
-                    "tools": [{"google_search": {}}],
-                    "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096}})
-                if r.status_code not in (429, 500, 503) or attempt == 3:
-                    break
-                print(f"[research] {m}: busy ({r.status_code}) - waiting {30 * (attempt + 1)} s")
-                time.sleep(30 * (attempt + 1))
-            if r.status_code in (404, 400):
-                print(f"[research] {m}: {r.status_code} {r.text[:200]}")
-                continue
-            r.raise_for_status()
-            parts = r.json()["candidates"][0]["content"]["parts"]
-            text = "\n".join(p.get("text", "") for p in parts).strip()
-            if len(text) > 200:
-                print(f"[research] {m}: {len(text.split())} words of fact notes from Google Search")
-                return text[:6000]
-        except Exception as e:
-            print(f"[research] {m}: skipped ({str(e)[:100]})".replace(key, "***"))
-    return ""
-
-
 def look(prompt: str, images: list[bytes], model: str = "gemini-flash-latest") -> dict | None:
     """Gemini LOOKS at pictures (JPEG bytes) and answers in JSON. None if it can't answer. Never raises."""
     import base64

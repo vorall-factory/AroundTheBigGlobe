@@ -18,9 +18,6 @@ THE ANGLE: {angle}
 WHAT THE VIEWER WANTS TO KNOW: {question}
 Popular videos that prove the demand (inspiration only, never copy them): {examples}
 
-RESEARCH NOTES:
-{research}
-
 Write a ~{minutes}-minute video: {words_lo}-{words_hi} words of narration in total, split into {scenes_lo}-{scenes_hi} scenes.
 
 STRUCTURE
@@ -36,7 +33,7 @@ STRUCTURE
 {plain_rule}
 
 RULES (never break them)
-- TRUE FACTS ONLY. Use the research notes. Money: give rounded ranges in US dollars ("about $500 to $700 a month")
+- TRUE FACTS ONLY. Money: give rounded ranges in US dollars ("about $500 to $700 a month")
   and say once that prices change. Visa rules: describe simply and tell viewers to check the official embassy site.
   If you are not sure of a fact, leave it out or keep it general. Never invent statistics, laws or quotes.
 - Fair and honest: every place has good and bad sides - say both (safety, scams, healthcare, racism, bureaucracy).
@@ -198,9 +195,7 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
     wpm = 145
     ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
-    # Fact research with Google Search is OFF: it needs a paid Gemini plan (owner is on the free plan).
-    # The writer uses only facts it is sure of and gives money as rounded ranges (see RULES).
-    prompt = PROMPT.format(research="(none - use only facts you are sure of, keep numbers as rounded ranges)",
+    prompt = PROMPT.format(
                            plain_rule=plain.RULE, channel=cfg["channel"]["name"], topic=topic["topic"],
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
