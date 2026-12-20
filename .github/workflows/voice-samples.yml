@@ -2,6 +2,8 @@ name: Voice samples (one-off)
 on:
   push:
     branches: [voice-samples]
+permissions:
+  contents: write
 jobs:
   samples:
     runs-on: ubuntu-latest
@@ -18,7 +20,8 @@ jobs:
           pip install -q -r requirements.txt
           pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
       - run: python tools/voice_samples.py
-      - uses: actions/upload-artifact@v6
-        with:
-          name: voice-samples
-          path: samples/
+      - name: Save the samples in this branch
+        run: |
+          git config user.name jcg2227
+          git config user.email 356226021+jcg2227@users.noreply.github.com
+          git add samples && git commit -m "Voice samples [skip ci]" && git push
