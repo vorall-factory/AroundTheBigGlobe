@@ -199,9 +199,9 @@ class ClipCard(PhotoCard):
     if the scene is longer than the clip. If the clip can't be read, the scene falls back to its preview picture."""
 
     def __init__(self, path: str, preview: Image.Image, caption: str, underline: str = "", layout: str = "full",
-                 seed: int = 0, duration: float = 6.0, fps: int = 24):
+                 seed: int = 0, duration: float = 6.0, fps: int = 24, offset: float = 0.0):
         super().__init__(preview, caption, underline, layout, seed, duration)
-        self.path, self.fps = path, fps
+        self.path, self.fps, self.offset = path, fps, max(0.0, float(offset))
         self._proc = None
         self._last = None
         self._idx = -1
@@ -209,12 +209,20 @@ class ClipCard(PhotoCard):
 
     def _start(self):
         w, h = self.w, self.h
+        import subprocess
+        try:                                              # continue inside the clip (wrap around if it is short)
+            d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                      self.path], capture_output=True, text=True, timeout=30).stdout.strip() or 0)
+            self.offset = self.offset % d if d > 1 else 0.0
+        except Exception:
+            self.offset = 0.0
         if self.layout == "vertical":
             vf = (f"split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=24:2,"
                   f"eq=brightness=-0.08[bg];[b]scale={w}:-2[fg];[bg][fg]overlay=0:(H-h)/2-{int(h * 0.12)},fps={self.fps}")
         else:
             vf = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={self.fps}"
-        cmd = ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-i", self.path, "-t", f"{self.duration + 1:.2f}",
+        cmd = ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", f"{self.offset:.2f}", "-i", self.path,
+               "-t", f"{self.duration + 1:.2f}",
                "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
         import subprocess
         self._proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)

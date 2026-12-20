@@ -52,7 +52,7 @@ USED: set = set()                 # Pixabay ids used by this channel (filled fro
 def _media(scenes: list[dict], seed0: int, used: set, keep: bool) -> list:
     out = footage.for_scenes(scenes, used, seed0)        # relevance guardrail inside (Gemini looks first)
     if keep:
-        MEDIA.extend(m for m in out if m.kind in ("clip", "photo", "flux"))
+        MEDIA.extend(m for m in out if m.kind in ("clip", "photo", "flux") and not m.offset)
     print(f"[footage] pictures: {footage.summary()} (Flux {aiart.stats()})")
     return out
 
@@ -63,7 +63,7 @@ def _cards(scenes, media, plan, layout_of, fps, seed_k):
         lay = layout_of(s)
         if m.kind == "clip":
             cards.append(photo.ClipCard(m.path, m.image, s["caption"], s["underline"], lay, seed=i * seed_k + 1,
-                                        duration=plan[i][1], fps=fps))
+                                        duration=plan[i][1], fps=fps, offset=m.offset))
         else:
             cards.append(photo.PhotoCard(m.image, s["caption"], s["underline"], lay, seed=i * seed_k + 1,
                                          duration=plan[i][1]))

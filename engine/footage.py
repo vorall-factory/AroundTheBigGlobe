@@ -51,6 +51,7 @@ class Media:
     label: str = ""                   # what it shows (for the thumbnail pick)
     pid: str = ""                     # "v123" / "p456" Pixabay id
     tags: list = field(default_factory=list)
+    offset: float = 0.0               # clips: start this many seconds in (the 2nd scene of a pair continues the clip)
 
 
 def _n(s: str) -> str:
@@ -312,10 +313,12 @@ def _preview_bytes(url: str) -> bytes | None:
 
 
 LOOK_PROMPT = """You check stock footage for a travel documentary. For each SCENE below you get the narrator's words,
-the place, and candidate pictures (previews of video clips or photos). Accept a candidate ONLY if a viewer would
-find it clearly fits what is being said at that moment:
-- it shows the same subject the narrator talks about (a market when he talks about markets, a skyline for the
-  city, food for food, older people / a calm life for retirement, a beach for beaches...),
+the place, and candidate pictures (previews of video clips or photos). Accept a candidate if a viewer would find it
+fits what is being said at that moment:
+- it shows the subject the narrator talks about (a market for markets, a skyline for the city, food for food,
+  older people / a calm life for retirement, a beach for beaches, the sea and boats for sea people...), OR it is a
+  good general shot of that place or region (its coast, streets, villages, landscape, everyday life there) and
+  nothing in it contradicts the words,
 - it is (or looks like) the right place - never a different country, city or famous landmark,
 - REJECT anything unrelated or off-putting: random animals (cows, dogs...) unless animals are the subject, trash,
   dumps, slums or dirty scenes unless the narrator talks about exactly that, an unrelated street or room, text,
@@ -380,28 +383,48 @@ def _fetch(c: dict) -> Media | None:
     return Media("photo", im, "", f"photo: {c['tags']}", c["pid"], c["tags"].split(", "))
 
 
+def _pairs(scenes: list[dict]) -> dict[int, int]:
+    """{follower scene: leader scene}. Two neighbouring footage scenes about the same place share one picture
+    (~12-15 s on screen, normal pace for travel videos) - half the pictures needed, so more of them are real."""
+    follow, i = {}, 0
+    while i < len(scenes) - 1:
+        a, b = scenes[i], scenes[i + 1]
+        if (str(a.get("visual") or "footage") == "footage" == str(b.get("visual") or "footage")
+                and str(a.get("place") or "").lower() == str(b.get("place") or "").lower()):
+            follow[i + 1] = i
+            i += 2
+        else:
+            i += 1
+    return follow
+
+
 def for_scenes(scenes: list[dict], used: set, seed0: int = 0, batch_size: int = 7) -> list[Media]:
     """Pictures for all scenes, with the relevance guardrail. Never raises; every scene gets a picture."""
     out: list = [None] * len(scenes)
+    follow = _pairs(scenes)
     todo = []
     for i, sc in enumerate(scenes):
         visual = str(sc.get("visual") or "footage").lower()
         if visual in ("card", "map"):
             out[i] = for_scene(sc, used, seed=seed0 + i, pixabay=False)
-        else:
+        elif i not in follow:
             todo.append(i)
     for k in range(0, len(todo), batch_size):
         idx = todo[k:k + batch_size]
         batch = []
         for i in idx:
+            sc = dict(scenes[i])
+            nxt = [j for j, lead in follow.items() if lead == i]
+            if nxt:                                       # the picture must fit both scenes it is shown under
+                sc["narration"] = sc.get("narration", "") + " " + scenes[nxt[0]].get("narration", "")
             try:
-                cands = _candidates(scenes[i], used)
+                cands = _candidates(sc, used)
             except Exception as e:
                 print(f"[footage] search error ({str(e)[:100]})")
                 cands = []
             for c in cands:
                 c["_bytes"] = _preview_bytes(c["preview"])
-            batch.append((i, scenes[i], cands))
+            batch.append((i, sc, cands))
         verdict = _verify(batch)
         if verdict is None:
             print("[footage] Gemini could not look at the footage - strict tag rule for this batch")
@@ -422,6 +445,13 @@ def for_scenes(scenes: list[dict], used: set, seed0: int = 0, batch_size: int = 
             out[i] = m or for_scene(sc, used, seed=seed0 + i, pixabay=False)
             print(f"[footage] scene {i + 1}/{len(scenes)}: {out[i].kind}"
                   + (f" ({rejected} unrelated clip/photo rejected)" if rejected else ""), flush=True)
+    for j, lead in follow.items():                        # the 2nd scene of each pair: same picture, new camera move
+        m = out[lead]
+        out[j] = Media(m.kind, m.image, m.path, m.label, m.pid, m.tags, offset=m.offset + 7.0)
+    for i in range(1, len(out)):                          # never the same map twice in a row
+        if out[i].kind == "map" and out[i - 1].kind == "map" and out[i].label == out[i - 1].label:
+            place = scenes[i].get("place", "")
+            out[i] = Media("drawn", drawn.plain_picture(place.split(",")[0] if place else "", seed0 + i), label="globe drawing")
     return out
 
 
