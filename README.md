@@ -12,7 +12,11 @@ Black expats, hidden tribes and cultures, and things people don't know about the
 4. **Pictures** - every scene tries, in order: Pixabay video clip of the place -> Pixabay photo -> Flux picture
    (own Cloudflare account) -> map / number card / globe drawn by code. A video is never stopped for a missing picture.
    No clip or photo is used in two videos. Pixabay results must be tagged with the right place.
-5. **Thumbnail** - big Pixabay photo of the place -> Flux -> best picture from the video -> map.
+   **Relevance guardrail:** before any clip or photo is used, Gemini LOOKS at the top results next to what the narrator
+   is saying and accepts only footage that clearly fits (same subject, right place) - never random animals, a dump,
+   an unrelated street or another country. If nothing fits, the scene gets a Flux picture made for it, or a map.
+   If Gemini can't look, a strict rule applies: tags must name the place AND the subject.
+5. **Thumbnail** - big Pixabay photo of the place (checked by Gemini too) -> Flux -> best picture from the video -> map.
 
 ## Secrets (Settings -> Secrets and variables -> Actions)
 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (DFZ-Supercharged), DRIVE_REFRESH_TOKEN, YT_REFRESH_TOKEN (Around the Big Globe

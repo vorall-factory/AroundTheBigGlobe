@@ -82,3 +82,33 @@ def research(topic: dict, model: str = "gemini-flash-latest") -> str:
         except Exception as e:
             print(f"[research] {m}: skipped ({str(e)[:100]})".replace(key, "***"))
     return ""
+
+
+def look(prompt: str, images: list[bytes], model: str = "gemini-flash-latest") -> dict | None:
+    """Gemini LOOKS at pictures (JPEG bytes) and answers in JSON. None if it can't answer. Never raises."""
+    import base64
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or not images:
+        return None
+    parts = [{"text": prompt}]
+    for i, b in enumerate(images):
+        parts.append({"text": f"PICTURE {i}:"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}})
+    for m in dict.fromkeys([model, "gemini-flash-latest", "gemini-flash-lite-latest"]):
+        for attempt in range(3):
+            try:
+                r = requests.post(URL.format(model=m), params={"key": key}, timeout=180, json={
+                    "contents": [{"parts": parts}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1,
+                                         "maxOutputTokens": 8192}})
+                if r.status_code == 404:
+                    break
+                if r.status_code in (429, 500, 502, 503, 504):
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                r.raise_for_status()
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                print(f"[look] {m}: {str(e)[:100]}".replace(key, "***"))
+                time.sleep(5)
+    return None

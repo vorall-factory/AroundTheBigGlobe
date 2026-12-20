@@ -50,14 +50,9 @@ USED: set = set()                 # Pixabay ids used by this channel (filled fro
 
 
 def _media(scenes: list[dict], seed0: int, used: set, keep: bool) -> list:
-    out = []
-    for i, s in enumerate(scenes):
-        m = footage.for_scene(s, used, seed=seed0 + i)
-        out.append(m)
-        if keep and m.kind in ("clip", "photo", "flux"):
-            MEDIA.append(m)
-        print(f"[footage] scene {i + 1}/{len(scenes)}: {m.kind}", end="\r", flush=True)
-    print()
+    out = footage.for_scenes(scenes, used, seed0)        # relevance guardrail inside (Gemini looks first)
+    if keep:
+        MEDIA.extend(m for m in out if m.kind in ("clip", "photo", "flux"))
     print(f"[footage] pictures: {footage.summary()} (Flux {aiart.stats()})")
     return out
 
@@ -213,6 +208,10 @@ def thumbnail(script: dict, jpg: str):
     words = footage.place_words(place)
     qs = [q for q in (th.get("search"), place.split(",")[0] if place else "") if q]
     m = footage.find_photo(qs, words, USED, min_width=1920) if qs else None
+    what = f"{script.get('title', '')} ({place or 'travel'})"
+    if m and not footage.check_one(m.image, what):        # relevance guardrail for the thumbnail too
+        print("[thumbnail] Pixabay photo did not fit the video - skipped")
+        m = None
     img = m.image if m else None
     if img is None:
         seed = 4242 + zlib.crc32(str(script.get("title", "")).encode()) % 100000
