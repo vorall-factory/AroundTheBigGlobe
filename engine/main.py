@@ -72,6 +72,19 @@ def plan_video(cfg: dict, history: list[dict], day: str) -> dict:
     return {"minutes": minutes}
 
 
+def pick_voice(cfg: dict, wanted, history: list) -> str:
+    """OWNER RULE (all channels except Nurse Marie Pierre): am_echo is the main narrator; Gemini may choose am_liam
+    or af_heart when that voice clearly suits the video better. Never 3 videos in a row without the main voice."""
+    pool = cfg.get("voices") or {}
+    main_v = cfg.get("voice", "am_echo")
+    if not wanted or wanted not in pool or wanted == main_v:
+        return main_v
+    last = [h.get("voice", main_v) for h in history[-2:]]
+    if len(last) == 2 and all(v != main_v for v in last):
+        return main_v
+    return wanted
+
+
 def description(script: dict, cfg: dict, built: dict) -> str:
     yt = script["youtube"]
     parts = [yt["description"].strip()]
@@ -269,6 +282,8 @@ def run(args) -> int:
 
     video.USED.clear()
     video.USED.update(state.get("used_media") or [])         # OWNER RULE: no clip or photo used in two videos
+    cfg["voice"] = pick_voice(cfg, script.get("voice"), history)     # OWNER RULE: am_echo main; am_liam / af_heart when better
+    print(f"[voice] {cfg['voice']}")
     work = tempfile.mkdtemp(prefix="abg_")
     try:
         wav, mp4, jpg = (os.path.join(work, x) for x in ("v.wav", "v.mp4", "thumb.jpg"))
@@ -312,7 +327,7 @@ def run(args) -> int:
             raise
         topic = script.get("topic", {})
         state["used_media"] = sorted(video.USED)[-6000:]
-        history.append({"slot_day": day, "video_id": vid, "title": title, "topic": topic.get("topic", ""),
+        history.append({"voice": cfg["voice"], "slot_day": day, "video_id": vid, "title": title, "topic": topic.get("topic", ""),
                         "pillar": topic.get("pillar", ""),
                         "thumb_text": (script.get("thumbnail") or {}).get("text", ""),
                         "publish_at": slot.isoformat(), "made": now.isoformat()})

@@ -91,8 +91,11 @@ ALSO WRITE
 - youtube.hashtags: 3-5 hashtags (e.g. #retireabroad #expatlife #medellin #travel), strictly about this video.
 - youtube.tags: 15-25 search phrases people type for this exact topic (e.g. "cheapest countries to retire").
 
+- voice: the narrator for THIS video, one of: {voices}. Use the main voice (am_echo) unless another clearly
+  suits this video better.
+
 Return JSON:
-{{"title": "...", "place": "...", "sections": [{{"heading": "...", "scenes": [{{"narration": "...", "caption": "...",
+{{"title": "...", "voice": "am_echo", "place": "...", "sections": [{{"heading": "...", "scenes": [{{"narration": "...", "caption": "...",
    "underline": "...", "place": "...", "search": "...", "backup": "...", "image": "...", "visual": "footage",
    "layout": "full"}}]}}],
   "thumbnail": {{"text": "...", "underline": "...", "place": "...", "search": "...", "image": "..."}},
@@ -186,6 +189,7 @@ def normalise(script: dict) -> dict:
     script["youtube"] = {"description": txt(yt.get("description"), 3500),
                          "hashtags": [h for h in (hashtag(x) for x in (yt.get("hashtags") or [])) if h][:5],
                          "tags": [t for t in (txt(x, 60).replace(",", " ") for x in (yt.get("tags") or [])) if t][:40]}
+    script["voice"] = txt(script.get("voice"), 20)
     script["title"] = txt(script.get("title"), 100) or "Places Most People Never Hear About"
     return script
 
@@ -203,7 +207,8 @@ def write(topic: dict, cfg: dict, model: str, plan: dict | None = None) -> dict:
     minutes = int(plan.get("minutes") or cfg["schedule"]["minutes"])
     wpm = 145
     ex = "; ".join(f'"{e["title"]}" ({e["views"]:,} views)' for e in topic.get("popular_examples", [])) or "n/a"
-    prompt = PROMPT.format(
+    prompt = PROMPT.format(voices="; ".join(f"{k} = {v}" for k, v in (cfg.get("voices") or {cfg.get("voice", "am_echo"): "main"}).items()),
+                           
                            plain_rule=plain.RULE, channel=cfg["channel"]["name"], topic=topic["topic"],
                            angle=topic.get("angle", ""), question=topic.get("audience_question", ""), examples=ex,
                            minutes=minutes, words_lo=int(minutes * wpm * 1.0), words_hi=int(minutes * wpm * 1.12),
