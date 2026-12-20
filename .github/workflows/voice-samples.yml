@@ -1,13 +1,23 @@
-name: Voice samples (one-off)
+name: Preview stills (one-off)
 on:
   push:
     branches: [voice-samples]
 permissions:
   contents: write
 jobs:
-  samples:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      AIART_BUDGET: "15"
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -15,13 +25,24 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg libcairo2 fonts-liberation fontconfig > /dev/null
           pip install -q "torch<2.10" --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt
           pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
-      - run: python tools/voice_samples.py
-      - name: Save the samples in this branch
+      - name: Practice video, 90 s (nothing uploaded)
+        run: python -m engine.main --dry-run --seconds 90 --rewrite 2>&1 | tee run.log
+      - name: Stills and sound
+        run: |
+          mkdir -p preview
+          V=$(ls out/video_*.mp4 | head -1); S=$(ls out/short_*.mp4 | head -1)
+          for t in 3 12 22 33 45 58 70 82; do ffmpeg -loglevel error -y -ss $t -i "$V" -frames:v 1 -vf scale=960:540 preview/v_$t.jpg; done
+          ffmpeg -loglevel error -y -ss 4 -i "$S" -frames:v 1 -vf scale=540:960 preview/short.jpg
+          cp out/thumbnail_*.jpg preview/thumbnail.jpg
+          ffmpeg -loglevel error -y -i "$V" -t 60 -vn -b:a 128k preview/first_minute_voice.mp3
+          grep -E "\[(engine|writer|footage|thumbnail|pronounce|plain)\]" run.log | grep -v "frames" > preview/log.txt || true
+          cp out/youtube_*.txt preview/youtube.txt || true
+      - name: Save in this branch
         run: |
           git config user.name jcg2227
           git config user.email 356226021+jcg2227@users.noreply.github.com
-          git add samples && git commit -m "Voice samples [skip ci]" && git push
+          git add preview && git commit -m "Preview [skip ci]" && git push

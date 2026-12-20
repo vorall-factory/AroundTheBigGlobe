@@ -68,7 +68,7 @@ schedule:   # OWNER RULE: new video EVERY DAY, 7 days a week, 5:00 AM New York -
   short_delay_hours: 2
   min_review_hours: 0.5
 
-voice: "am_michael"               # warm American male storyteller (Kokoro, free)
+voice: "am_echo"                 # OWNER CHOICE: am_echo narrates every video (Kokoro, free)
 voice_speed: 0.95
 # OWNER RULE - ADS & MID-ROLLS: the bot does NOT handle monetization, ads or mid-roll ads, and never tries to.
 # The owner sets them manually in YouTube Studio when needed.
