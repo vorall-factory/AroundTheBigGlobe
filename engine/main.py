@@ -1,4 +1,4 @@
-"""Around the Big Globe engine (DFZ-Supercharged): one run = today's video found, researched, written, filmed, voiced and scheduled.
+"""Around the Big Globe engine (DFZ-Supercharged): one run = today's video found, written, filmed, voiced and scheduled.
 
 python -m engine.main                        # normal run: makes the video for the next open slot
 python -m engine.main --dry-run --seconds 60 # test: render the first 60 s + the Short, no upload (files in out/)
