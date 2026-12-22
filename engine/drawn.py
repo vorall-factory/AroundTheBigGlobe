@@ -97,9 +97,14 @@ def parse_place(place: str):
 
 
 # ------------------------------------------------------------------ drawing helpers
+DRAW_SCALE = 2560 * 1.14 / 1920      # owner rule: drawn sharp at the size the 1440p video shows them (with camera room)
+PW, PH = round(W * DRAW_SCALE), round(H * DRAW_SCALE)
+
+
 def _surface():
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, PW, PH)
     ctx = cairo.Context(s)
+    ctx.scale(DRAW_SCALE, DRAW_SCALE)        # all positions stay in 1920x1080 design units
     g = cairo.LinearGradient(0, 0, 0, H)
     g.add_color_stop_rgb(0, *OCEAN_TOP)
     g.add_color_stop_rgb(1, *OCEAN_BOT)
@@ -111,7 +116,7 @@ def _surface():
 def _to_pil(s) -> Image.Image:
     s.flush()
     buf = bytes(s.get_data())
-    return Image.frombuffer("RGBA", (W, H), buf, "raw", "BGRA", 0, 1).convert("RGB")
+    return Image.frombuffer("RGBA", (PW, PH), buf, "raw", "BGRA", 0, 1).convert("RGB")
 
 
 def _wrap(lon: float, c_lon: float) -> float:
