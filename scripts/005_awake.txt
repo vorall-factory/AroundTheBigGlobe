@@ -1,0 +1,35 @@
+title: The LAST One AWAKE Gets the CITY 👑
+seconds: 95
+idea: In this world the last person who falls asleep owns the whole city for a day. Titan has been awake for nine days.
+thumb: titan:shout:yell time=night
+In this world, the last person awake every night owns the whole city the next day. | skyline boby:stand:sleep time=night size=26 ; close x2:stand:dizzy time=night word=owns
+On Monday, it was Nia. All the ice cream was free. | street nia:cheer:star,x1:cheer time=day ; crowd nia:dance face=star word=ice
+On Tuesday, it was the mayor. He put up nine statues of the mayor. | many mayor:hips:proud thing=statue count=9 tmove=still tface=flat tsize=2.4
+On Wednesday, it was a four-year-old. Everybody had to be a dog. | close kid:cheer:happy ; crowd kid:point face=flat word=everybody
+On Thursday, it was the chef. There was soup for breakfast, soup for lunch, and soup in the pool. | shop chef:cheer:star,x3:stand:flat sign=SOUP thing=cauldron ; close x3:stand:flat word=lunch
+So nobody goes to bed. At three in the morning, the whole city stands in the street and holds its eyes open. | crowd x1:hands face=dizzy time=night ; close cop:hands:dizzy time=night word=eyes
+But Boby can't do it. He falls asleep at half past seven. Every night. | hero boby:stand:sleep time=sunset ; sleep boby:lie:sleep time=night word=every
+And when he snores, all the beds in the city move a little to the left. | thing granny:lie:sleep thing=bed tmove=shake tface=dizzy time=night fx=shake
+Then Titan bought every alarm clock in the world. | skyline titan:hips:mad time=day ; many titan:stand thing=clock count=45 tface=evil tmove=shake word=clock
+He has been awake for nine days now. | close titan:hands:dizzy feel=scary fx=shake
+And for nine days, the city was his. He took the beach. He took the buses. He took everybody's left shoe. | beach x3:cry,x4:cry:sob ; many x5:hands:cry thing=shoe count=40 tface=dot word=shoe
+Nobody knows why the left one. | close mayor:shrug:flat
+They asked him nicely. He put them all on the roof of a hotel. | hero titan:hips:mad titan=11 ; fly cop:panic:scream,x2:panic:scream word=roof
+Somebody has to stay awake longer than Titan, said Nia. And everybody looked up. | street nia:talk:serious,cop:think ; up boby:stand:dot,nia:point word=looked
+Boby tried. He really tried. He put his feet in the cold sea. | hero boby:scared:serious ; sea nia:cheer,dex:point time=sunset word=feet
+He drank forty cups of coffee. Now the coffee was asleep, too. | shop chef:cheer:nervous,x1:stand:shock sign=COFFEE thing=burger ; close boby:hold:dizzy word=now
+He put a crab on his nose. | thing boby:hold:nervous thing=crab tface=evil tsize=1.4 ; close boby:stand:shut word=nose
+Seven twenty-eight. Seven twenty-nine. | close boby:hands:star time=night feel=hush ; close boby:hands:dizzy time=night word=twenty-nine
+And he was gone. | sleep boby:lie:sleep time=night fx=sleep
+Titan laughed. And then he heard it. | skyline titan:cheer:grin time=night ; close titan:stand:dot time=night feel=hush word=then
+The deepest, warmest, sleepiest sound in the world. | skyline boby:stand:sleep time=night fx=shout sfx=snore
+The cops yawned. The seagulls yawned. A helicopter yawned. | street cop:stand:sleep,x2:stand:sleep time=night ; empty time=night word=helicopter
+Titan's left eye closed. | close titan:stand:dizzy time=night
+And then the right one. | close titan:stand:sleep time=night fx=boom
+The whole city was asleep. Every single person. | crowd x1:stand face=sleep time=night feel=hush ; empty time=night word=every
+So who was the last one awake? | close nia:think:shock time=dawn
+Well. The crab. | thing mayor:hands:shock thing=crab tface=evil tsize=1.7 tmove=pop time=day
+Its first law was about the beach. Everybody off. | beach x3:run:scream,x4:panic:scream thing=crab tface=evil ; many x1:panic thing=crab count=40 tface=evil word=everybody
+Its helpers check everybody at the door. They have a very small list. | thing cop:stand:cry thing=crab tface=flat tsize=1.5 tmove=walk ; close cop:hands:nervous word=small
+The second law is a bit strange. Now we all have to walk sideways. | bus boby:walk:flat ; crowd mayor:walk face=flat word=sideways
+And crabs never sleep. | huge mayor:kneel:cry,cop:kneel thing=crab tface=evil tsize=17 time=night feel=scary fx=grow

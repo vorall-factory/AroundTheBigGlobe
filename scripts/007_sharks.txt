@@ -1,0 +1,62 @@
+title: SHARKS Can WALK on FRIDAY 🦈
+seconds: 170
+idea: Every Friday the sharks come out of the sea and walk around the city. It is safe, as long as nobody runs. Then Dex misses the bus.
+thumb: dex:hands:scream thing=shark tface=evil
+In this world, sharks can walk. But only on Fridays. | many x1:panic:scream thing=shark count=14 tface=evil tmove=walk tsize=2 ; thing x2:scared:nervous thing=shark tface=happy word=fridays
+They come out of the sea at six in the morning, and they go home at midnight. | beach x3:hands:shock thing=shark tsize=1.3 time=dawn ; many x4:stand:dot thing=shark count=9 tface=calm tmove=walk tsize=1.8 time=day word=midnight
+In the beginning, everybody screamed. | run x1:panic:scream time=day
+And then somebody noticed that they were waiting at the red light. | many nia:point:dot thing=shark count=6 tface=calm tmove=still tsize=2 feel=hush
+They stand in line. They say thank you. They always leave a tip. | shop chef:hold:nervous,x2:stand:dot sign=TACOS thing=shark ; thing chef:cheer:star thing=shark tface=happy tmove=bounce word=tip
+They take the bus, and they stand up for old ladies. | bus boby:wave:happy ; thing granny:hold:happy thing=shark tface=shut word=ladies
+One of them learned how to drive. He is better than Dex. | drive dex:scared:nervous ; close dex:fold:mad word=better
+There is only one rule on Friday. Never run. | close cop:point:serious feel=scary
+If you run, they run. | thing cop:point:serious thing=shark tface=evil feel=scary
+And sharks don't get tired. | many nia:stand:nervous thing=shark count=20 tface=evil tmove=still feel=hush
+So on Fridays, the whole city walks very, very slowly. | crowd x1:walk face=sweat ; street mayor:walk:sweat,cop:walk:sweat word=slowly
+Last week, somebody stole a pizza. The cop walked behind him for nine hours. | street x3:walk:nervous,cop:walk:serious ; close cop:walk:sweat time=sunset word=nine
+There was a wedding on a Friday once. It took them until Sunday to walk out of the door. | street mom:walk:happy,x4:walk:sweat ; crowd mom:walk face=sweat time=sunset word=Sunday
+Boby loves Fridays. | hero boby:cheer:happy time=day
+His best friend is a shark. His name is Kevin. | thing boby:sit:happy thing=shark tface=happy tsize=1.6 ; close boby:hug:star word=kevin
+Every Friday, they have a taco together. Kevin eats the bag, too. | hero boby:hold:happy thing=taco ; thing dex:stand:dot thing=shark tface=star tmove=bounce word=bag
+They watch the boats, and they share one pair of sunglasses. | sea x3:wave:happy,x4:wave time=sunset ; close boby:sit:smug time=sunset word=sunglasses
+They never talk much. But every time, Kevin looks at Boby's big feet, and he sighs. | close boby:shrug:happy ; thing x5:shrug thing=shark tface=flat word=sighs feel=sad
+Then came the Friday when Dex missed the bus. | bus boby:stand:shock ; close dex:hands:shock word=dex
+And Dex did it. | close dex:stand:sweat feel=hush
+He ran. | run dex:run:scream feel=scary
+Only nine steps. | close dex:stand:shut feel=hush
+Three hundred sharks turned their heads. | many dex:hands:scream thing=shark count=45 tface=dot tmove=still feel=hush sfx=low
+Then everybody ran, because Dex ran. | run mayor:panic:scream feel=rush
+And the sharks ran, because everybody ran. | many x1:run:scream thing=shark count=45 tface=huge tmove=chase feel=rush
+And Boby had no idea what was going on. So he ran, too. | hero boby:run:dot fx=shake feel=rush ; skyline boby:run:scream fx=boom word=ran
+And when a giant runs, that's an earthquake. The palm trees fell over. The bank is on another street now. | crowd x2:hands face=scream fx=shake ; close mayor:hands:sob fx=shake word=bank
+Stop running, shouted the mayor, running. | close mayor:shout:yell feel=rush
+They ran down the beach. They ran through the hotel. They ran around the whole city, eleven times. | beach x3:run:scream,x4:run:scream ; chase nia:stand:scream,dex:stand:scream word=whole
+The sharks jumped over cars. They jumped over the mayor. They were laughing, but nobody looked back to see it. | many mayor:kneel:scream thing=shark count=30 tface=happy tmove=bounce tsize=2 time=day ; crowd x2:run face=scream word=laughing
+A police car drove next to Kevin. He was doing sixty. | chase cop:stand:shock feel=rush
+And then, one after the other, they couldn't anymore. | crowd x1:kneel face=dizzy time=sunset
+The mayor lay down in the road. The chef hid in his own soup. | street mayor:lie:dizzy,x2:kneel:dizzy time=sunset ; shop chef:hands:dot sign=SOUP thing=cauldron time=sunset word=chef
+Only Dex was still running. He ran until there was no more street. | close dex:run:cry time=sunset ; beach dex:hands:scream time=sunset word=until
+In front of him, the sea. Behind him, three hundred sharks. | sea x5:stand:shock time=night feel=scary ; many dex:scared:cry thing=shark count=45 tface=evil tmove=walk time=night word=behind
+And right in front, Kevin. | thing dex:scared:cry thing=shark tface=evil time=night tsize=1.6 feel=scary
+Boby put his hand between them. Kevin, he said. Please don't. | listen boby:sit:worried,dex:scared:cry time=night feel=sad ; close boby:talk:sob time=night word=please
+Kevin came closer. | huge dex:scared:scream thing=shark tface=evil tsize=9 time=night feel=scary
+He lifted one fin. | close dex:hands:shut time=night feel=hush
+And he put it on Dex's shoulder, very softly. | thing dex:stand:dot thing=shark tface=happy time=night feel=hush
+And he said, tag. | thing dex:stand:blank thing=shark tface=star time=night tmove=bounce ; close dex:stand:blank time=night word=tag
+Nobody said anything for a while. | crowd mayor:stand face=blank time=night feel=hush ; close cop:stand:blank time=night word=while
+Tag? said the mayor. You are playing tag? For forty years? | close mayor:hands:shock time=night
+Kevin looked at his feet. You never run, he said. It's been really boring. | thing mayor:hands:dot thing=shark tface=flat time=night feel=sad
+And three hundred sharks nodded. | many nia:hug:cry thing=shark count=45 tface=flat tmove=bounce time=night
+So now, everything is different. On Fridays, everybody runs. | run nia:cheer:happy time=day feel=fun ; many x2:run:happy thing=shark count=30 tface=happy tmove=chase time=day word=fridays
+The cop is quite good. The mayor cheats. | street cop:run:proud,mayor:walk:smug ; close mayor:whisper:smug word=cheats
+Nobody has ever caught Granny. Nobody knows how she does it. | drive granny:cheer:star ; close granny:shrug:smug word=how
+They have teams now, with little hats. The sharks have won eleven weeks in a row. | thing kid:cheer:star thing=shark tface=star tmove=dance ; many nia:cheer thing=shark count=20 tface=happy tmove=bounce word=eleven
+Boby is not allowed to be it anymore. He tagged a hotel. | hero boby:point:happy fx=boom ; skyline boby:hands:dot word=hotel
+And at midnight, the sharks go home, and Kevin waves from the water. | sea nia:wave:happy,dex:wave:happy time=night feel=calm ; beach nia:wave,dex:wave time=night word=waves
+But last Friday, one minute before midnight, he didn't want to play. He was only looking at the sea. | thing boby:sit:nervous thing=shark tface=dot time=night feel=scary tsize=1.6
+What is it, Kevin? asked Boby. | listen boby:sit:worried,dex:stand:nervous time=night feel=hush
+Kevin said, it's almost Saturday. | thing dex:stand:nervous thing=shark tface=huge time=night feel=scary
+And what happens on Saturday? | close boby:talk:nervous time=night feel=hush
+Behind them, the sea stood up. | empty time=night fx=shake feel=scary sfx=rumble
+On Saturday, said Kevin, it's the whales' turn. | huge dex:panic:scream,boby:stand thing=whale tface=happy tsize=26 time=night fx=grow
+And you're it. | close boby:hands:scream time=night fx=shake

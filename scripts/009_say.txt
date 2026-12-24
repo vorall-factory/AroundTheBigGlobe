@@ -1,0 +1,59 @@
+title: Everything You SAY Happens for REAL 😳
+seconds: 170
+idea: In this world your words come true, exactly the way you say them. That's why Boby hasn't said anything for six years.
+thumb: boby:hush:sweat
+In this world, everything you say happens. Exactly the way you say it. | street nia:talk:happy,x2:shout:shock ; close x2:hush:scream fx=shake word=exactly
+So nobody says that it's raining cats and dogs. Not after the last time. | many x1:panic:scream thing=cat count=22 tface=huge tmove=fall ; many x1:panic:scream thing=dog count=22 tface=happy tmove=fall word=dogs
+Nobody says that time flies. | many x3:run:cry thing=clock count=20 tface=happy tmove=float
+And one man said he could eat a whole cow. He's still sitting there. The cow is very patient. | close x4:sit:puff ; thing x4:sit:sob thing=cow tface=flat word=patient
+That's why people here are so careful. Good morning, says the cop. And then he checks if it is. | street cop:wave:nervous,x5:wave:nervous ; close cop:think:serious word=checks
+How are you? Normal. I am a normal person, with a normal number of legs. | street x1:talk:sweat,x3:talk:sweat ; close x3:hands:nervous word=normal
+The mayor tells the mirror every day that he's beautiful. It works for about an hour. | close mayor:talk:proud ; close mayor:stand:star word=works
+Dex once said, I'm all ears. He doesn't want to talk about it. | close dex:fold:flat feel=hush
+Kids learn it when they are two. Say please. Say thank you. Never say boom. | street mom:point:serious,kid:stand:happy ; close kid:stand:grin fx=boom word=boom
+And then there's Boby. | hero boby:wave:calm
+Boby has not said one word in six years. | close boby:hush:serious feel=hush
+Because he's so big. And big people have big words. | skyline boby:hush:nervous size=26 ; up boby:stand:shut,kid:point word=words
+The last thing he ever said was, oops. | hero boby:hands:dot feel=hush
+That's how we got the sea. | sea x4:wave:happy,x5:stand:flat ; sea mayor:fold:mad word=sea
+So now he only nods. He points. He's very good at waving. | up boby:point:calm,nia:wave ; hero boby:wave:happy word=waving
+And then it was the city's birthday, and the mayor wanted to give a speech. | crowd mayor:up:proud face=nervous ; close mayor:shout:proud word=speech
+That's always dangerous. | close nia:scared:nervous feel=scary
+He said, dear friends. Everybody had a friend. That was fine. | crowd x1:hug face=happy
+He said, tonight, this city never sleeps. That was a long night for some people. | crowd x2:stand face=dizzy time=night ; close cop:hands:dizzy time=night word=long
+And then he said, this party is going to be a monster. | close mayor:cheer:happy time=night ; crowd nia:hands face=blank time=night word=monster
+Nobody was breathing. | empty time=night feel=hush sfx=rumble
+And behind the hotel, something stood up. | huge mayor:scared:scream,cop:hands:shock thing=monster tface=evil tsize=19 time=night fx=grow
+It had a lot of teeth. And it really, really wanted to party. | run mayor:panic:scream time=night ; huge nia:panic:scream thing=monster tface=happy tsize=16 time=night fx=shake tmove=dance word=party
+And then everybody made the same mistake. They all talked at once. | crowd x1:shout face=yell time=night feel=rush
+Go away, shouted the cop. It went away, and it took the bridge with it. | close cop:shout:yell time=night ; crowd cop:stand face=dot time=night word=took
+Come back, shouted the mayor. That was not better. | close mayor:shout:yell time=night ; huge mayor:hands:sob thing=monster tface=happy tsize=22 time=night fx=boom word=better
+Somebody said, make it smaller. He didn't say what. | close x3:shout:scream time=night ; tiny x5:stand:shock thing=bus time=night word=what
+That was the bus. | tiny cop:hands:dot thing=bus tface=flat time=night
+This is bananas, said Granny. | close granny:fold:mad time=night feel=hush ; many granny:hands:shock thing=banana count=45 tface=happy tmove=fall time=night word=granny
+Don't have a cow, said Dex. | close dex:shrug:nervous time=night feel=hush
+Everybody had a cow. | many x1:hands:dot thing=cow count=30 tface=calm tmove=pop time=night ; street x2:hug:dot,x3:hug:dot thing=cow time=night word=cow
+A man who wanted to help said, let me give you a hand. Now he has three. | street x5:hold:dot,x1:hands:shock time=night ; close x5:stand:blank time=night word=three
+And the monster was standing up to its knees in bananas. It wasn't having fun anymore. | huge x4:scared:scream thing=monster tface=evil tsize=20 time=night feel=scary
+It got angry. And it was coming down the street. | run chef:panic:scream time=night fx=shake ; huge nia:scared:scream,dex:panic:scream thing=monster tface=evil tsize=26 time=night fx=grow word=coming
+Boby, said Nia. You have to say something. | up boby:hands:nervous,nia:shout:cry time=night
+Boby shook his head. | close boby:hush:sweat time=night fx=shake
+Just a small word, she said. But be careful. | listen boby:hush:nervous,nia:talk:serious time=night feel=hush
+And he thought about it. He thought of stop. But what if everything stops? | hero boby:think:nervous time=night ; crowd x1:stand face=blank time=night word=everything
+He thought of end. That one was even worse. | close boby:think:shock time=night ; empty time=night word=worse
+The monster opened its mouth. | huge boby:stand thing=monster tface=evil tsize=24 time=night feel=scary
+And Boby bent down, and he looked at it. And he saw something that nobody else had seen. | hero boby:kneel:worried time=night feel=hush ; close boby:stand:calm time=night word=something
+He opened his mouth, for the first time in six years. | close boby:breath:serious time=night feel=hush
+And he whispered. You must be tired. | hero boby:whisper:calm time=night fx=shout feel=calm
+The monster thought about it. | huge nia:stand:nervous thing=monster tface=dot tsize=18 time=night feel=hush
+And yes. It was. | huge nia:hug:happy thing=monster tface=shut tsize=15 time=night feel=calm
+It put its head on the bank, and it was asleep before the mayor could say anything else. | close mayor:hush:shock time=night ; sleep boby:lie:calm time=night word=asleep
+And then Boby said one more thing. He said, everything is okay. | skyline boby:talk:happy size=26 time=dawn fx=shout feel=big
+And it was. | crowd x1:cheer face=happy time=day ; bus boby:wave:happy time=day word=was
+The cows went home. The bus was a bus. And the mayor was beautiful until Thursday. | thing kid:wave thing=cow tface=happy tmove=walk ; close mayor:hips:star word=beautiful
+Now everybody wants something from him. Say that I'm rich, Boby. Say that I'm tall. | around boby:hush:nervous face=shock ; up boby:hush:sweat,dex:shout:star word=tall
+But he only says one thing. Every evening, at nine. Good night. | around boby:wave:calm time=sunset face=happy ; close boby:talk:happy time=night word=good
+And it always is. | empty time=night feel=calm
+Until last Sunday. He was so tired. He wanted to say, see you tomorrow. | sleep boby:lie:dizzy time=night feel=hush ; close boby:talk:sleep time=night word=wanted
+And he said, see you yesterday. | close boby:hush:scream time=night fx=boom feel=scary sfx=low
+In this world, everything you say happens. | street nia:talk:happy,x2:shout:shock time=day

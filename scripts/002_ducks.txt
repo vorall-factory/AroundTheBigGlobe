@@ -1,0 +1,34 @@
+title: Every LIE Becomes a DUCK 🦆
+seconds: 95
+idea: In this world a duck shows up every time you lie. Boby never lies, until somebody bakes him a very bad cake.
+thumb: boby:hands:scream thing=duck tface=evil
+In this world, every time you tell a lie, a duck appears. | street nia:talk,x2:hands ; thing x2:hands:shock thing=duck tface=happy tmove=pop word=duck sfx=pop
+It doesn't bite. It just follows you around, so everybody knows. | many nia:walk:worried thing=duck count=7 tmove=walk tface=calm feel=fun
+This is Dex. Dex has ninety-one ducks. | street dex:hips:proud thing=duck count=3 tface=flat ; many dex:shrug thing=duck count=45 tmove=bounce tface=happy word=ninety-one
+I did not eat the pizza. Ninety-two. | close dex:talk:sweat thing=pizza ; thing dex:hands:dot thing=duck tface=flat tmove=pop word=ninety-two sfx=pop
+But Boby has no ducks at all. Boby never lies. | hero boby:hips:proud ; close boby:stand:smug word=never
+He says exactly what he thinks. And he's as big as a building, so the whole street hears it. | hero boby:shout fx=shout ; run x3:run word=whole
+He told the chef that his soup tastes like a shoe. | shop chef:cry:cry,x4:hands:shock sign=SOUP thing=shoe
+He told the mayor that his hat looks like an accident. | close mayor:stand:mad ; up boby:shrug,mayor:stand word=accident
+So nobody invites him to anything anymore. | sleep boby:lie:worried feel=sad
+Just tell one little lie, said Nia. Everybody does it. She only had four. They were very small. | listen boby:stand:calm,nia:talk thing=duck ; many nia:shrug thing=duck count=4 tmove=bounce tsize=0.7 word=four
+Then it was Granny's birthday. She had made the cake herself. | shop granny:up:happy,nia:cheer,x5:cheer sign=HAPPY_BIRTHDAY thing=cake
+And she had mixed up the sugar and the salt. | thing granny:hands:star thing=cake tface=dizzy feel=scary
+Everybody had a bite. Everybody looked at Boby. | crowd granny:stand:happy,x1:stand:shut face=puff ; around boby:stand:sweat word=looked
+He ate the whole thing. It was the worst moment of his life. | close boby:hands:shut fx=shake ; close boby:hold:cry word=worst
+And he looked at Granny, and he said, delicious. | listen boby:stand:sweat,granny:hug:star ; close boby:talk:nervous word=delicious
+One second. Two seconds. No duck. | street boby:stand:nervous,nia:stand:dot feel=hush ; close boby:stand:happy word=no
+And then it got dark. | empty time=night feel=scary sfx=low
+Because nobody ever told him the rule. The bigger you are, the bigger the duck. | huge nia:scared thing=duck tface=huge fx=grow time=day ; skyline boby:hands:scream,dex:panic word=bigger
+It was taller than the bank. It sat down on the beach, and there was no more beach. | run mayor:panic thing=duck tface=calm tsize=16 ; huge mayor:up:scream thing=duck tface=happy tsize=20 word=sat fx=shake
+And it only wanted to follow him. It stepped on fourteen cars, and it was sorry about every single one. | chase boby:stand:scream size=0.9 ; huge cop:hands thing=duck tface=flat tsize=14 fx=boom word=fourteen
+The only way to get rid of a duck is to tell the truth. | street mayor:shout:yell,cop:point
+But Granny was standing right there, with a second cake. | thing granny:hold:happy thing=cake tface=happy
+So Boby bent all the way down. And he whispered it. Granny, it was salt. | listen boby:whisper:worried,granny:stand:dot feel=hush
+She laughed for ten minutes. | close granny:cheer:happy sfx=cheers
+I know, dear, she said. I put it in on purpose. I wanted to see who my friends are. | street granny:talk:smug,nia:hands:shock
+And the giant duck went pop. | huge x2:cheer thing=duck tface=star fx=pop sfx=bonk@0.4
+Then she turned around, and looked at everybody else. | close granny:fold:flat
+It rained forty ducks. | many x1:panic thing=duck count=40 tmove=fall tface=flat sfx=tumble
+Not me, said the mayor. I have never told a lie in my life. | close mayor:talk:proud
+And it got dark again. | up boby:hands:shock,mayor:stand:proud time=night size=9 ; huge mayor:up:scream thing=duck tface=evil tsize=24 time=night fx=grow feel=scary

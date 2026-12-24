@@ -1,0 +1,32 @@
+title: Being LATE Makes You TINY ⏰
+seconds: 95
+idea: In this world you get smaller with every minute you are late. Boby has never been late in his life, until he stops to help a cat.
+thumb: boby:hands:scream thing=clock
+In this world, you get smaller with every minute you are late. | street nia:run:worried,x2:panic:scream fx=shrink ; thing x2:hands:shock thing=clock tface=evil tmove=bounce word=smaller
+Ten minutes late, and your cat looks at you differently. | thing x3:hands:nervous thing=cat tface=flat tsize=2.6 ; close x3:stand:dot word=differently
+That's why Dex is so small. He was late for his own birthday. | street dex:shrug:flat,nia:hands ; close dex:fold:mad word=late
+So everybody runs. All day long. | run x1:run feel=rush
+The mayor owns eleven clocks. He still doesn't trust them. | many mayor:scared:nervous thing=clock count=11 tface=flat ; close mayor:stand:sweat word=still
+But Boby has never been late. With legs like that, everything is two steps away. | hero boby:walk:proud ; skyline boby:hips:smug word=everything
+He's even a little early. And nobody ever told him that early works too. | up boby:hips:happy,nia:point:dot feel=hush ; skyline boby:stand:dot size=34 word=nobody
+Then the mayor called a meeting. The most important one of the year. Nine o'clock, sharp. | street mayor:shout:serious,cop:stand ; thing mayor:point thing=clock tface=evil word=nine
+Boby left at eight. He had a whole hour. | around boby:wave:happy face=happy ; bus boby:walk:calm word=whole
+On the corner, a cat was stuck in a palm tree. He put it down. Ten past eight. | hero boby:hold:happy thing=cat ; close boby:hold:star word=put
+Then there were two cats. | many x1:shrug thing=cat count=2 tsize=2.4 tface=happy tmove=still
+Then Granny wanted to cross the street. And then she wanted to go back. | listen boby:stand:happy,granny:point:happy ; close granny:talk:smug word=back
+And when Boby looked at the clock, it was five past nine. | thing nia:hands:shock thing=clock tface=huge tmove=shake ; close boby:hands:scream fx=shake word=five
+His pants felt loose. | hero boby:hands:dot size=5 fx=shrink feel=scary
+Ten past nine. He was as big as a bus. Quarter past nine. He was as big as you. | hero boby:run:scream size=3.4 fx=shrink ; street boby:run:scream,x4:hands:shock size=1 fx=shrink word=quarter
+He ran. But the smaller you get, the longer the street gets. | empty feel=rush ; tiny boby:run:cry word=longer
+At half past nine, a crab asked him to move. | tiny boby:stand:dot thing=crab tface=flat tsize=0.14
+He reached the city hall. There are sixty steps. He's the size of a peanut. | tiny boby:scared:cry feel=sad ; close boby:hands:sob size=1 word=peanut
+And there was nobody there. | empty feel=hush sfx=low
+Then he heard a very small voice. Down here, said the mayor. | tiny boby:stand:shock,mayor:shout:mad ; close mayor:shout:yell word=down
+The mayor. The cop. The judge. All the most important people in the city, and they all fit into one shoe. | thing x1:hands:shock thing=shoe tface=dot tsize=1.6 ; tiny mayor:fold:mad,cop:shrug word=fit
+Everybody was late. There was a giant standing in the traffic, they said. He was saving a cat. | close mayor:point:mad ; tiny boby:stand:shut word=giant
+Then Nia came. She looked at the shoe for a long time. | thing nia:think:flat thing=shoe tface=flat tsize=1.6
+Who says it was at nine? The meeting starts now, she said. | close nia:shrug:smug ; street nia:hips:proud,x5:hands:shock word=now
+And everybody was exactly on time. | hero boby:cheer:star fx=grow ; crowd mayor:cheer face=happy word=exactly
+The next meeting is tomorrow at nine. Boby didn't want to take any risks. He's there already. | close boby:stand:serious ; around boby:stand:proud time=sunset word=risks
+He is fourteen hours early. | skyline boby:hips:happy size=30 time=night fx=grow
+And he's still growing. | sea nia:point:shock,dex:hands:scream time=night feel=scary ; skyline boby:stand:dot size=48 time=night fx=grow sfx=rumble word=growing

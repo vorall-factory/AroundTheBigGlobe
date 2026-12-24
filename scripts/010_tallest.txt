@@ -1,0 +1,62 @@
+title: The TALLEST Person PAYS for Everything 💸
+seconds: 170
+idea: In this world the tallest person in the room pays for everybody. You can see the problem with Boby.
+thumb: boby:hands:sob thing=money
+In this world, the tallest person in the room pays for everything. | street x3:hands:shock,dex:point:grin thing=money ; close x3:hold:cry word=pays
+It's the law. Nobody knows who wrote it. He was probably very short. | close cop:point:serious ; close dex:shrug:smug word=short
+So nobody wants to be tall. People go shopping on their knees. | crowd x1:kneel face=nervous ; shop chef:stand:flat,x2:kneel:sweat sign=TACOS thing=taco word=shopping
+The mayor cut his favorite hat in half. | close mayor:stand:sob feel=sad
+And Dex has never paid for anything in his life. | street dex:hips:proud,cop:fold:flat
+He owns eleven cars. He can't reach the pedals. | many dex:cheer:star thing=car count=11 tface=happy tmove=still tsize=2.4 ; drive dex:shout:scream word=reach
+And then there's Boby. | hero boby:wave:nervous
+You can see the problem. | skyline boby:shrug:sweat size=26
+He's the tallest when he stands. He's the tallest when he sits. | hero boby:stand:worried ; around boby:sit:worried face=star word=sits
+He's the tallest when he's lying down. | sleep boby:lie:cry
+On Monday, he bought one taco. He paid for two hundred and six. | hero boby:hold:happy thing=taco ; many boby:stand thing=taco count=45 tface=happy tmove=fall word=paid
+On Tuesday, he walked past a wedding. | street mom:hug:star,x4:hug:happy ; hero boby:walk:happy word=wedding
+He paid for the wedding. | close boby:hold:sob thing=cake ; thing mom:cheer thing=cake tface=happy word=wedding
+Wherever he goes, they come after him. When Boby is hungry, the whole city is hungry. | run x1:run:star feel=fun ; shop chef:cheer:star,x2:cheer:star,x5:cheer:star sign=FREE_FOOD thing=burger word=hungry
+So he works. At night, he holds up a bridge. | hero boby:up:sweat time=night
+On the weekend, he's a lighthouse. | sea x3:wave:happy,x4:point:happy time=night ; skyline boby:up:sleep size=26 time=night word=lighthouse
+In the morning he brings the kids to the bus. He doesn't drive the bus. He is the bus. | pocket boby:walk:sweat,kid:cheer:happy time=dawn ; hero boby:walk:worried time=day word=doesn't
+And he still owes the city nine million dollars. | many boby:hands thing=money count=45 tface=evil time=day ; close boby:hands:sob time=day word=million
+Can't you be a little shorter? asked Dex. He was sitting in Boby's pocket, and he was eating Boby's burger. | pocket boby:stand:flat,dex:hold:happy ; close dex:hold:happy word=burger
+Boby tried. He dug a hole on the beach, and he stood in it. | beach x3:shrug:dot,kid:point:shock ; hero boby:stand:proud size=4 word=stood
+Then he had to pay for the hole. | close cop:hold:serious ; close boby:stand:blank word=pay
+He tried to stand next to a skyscraper. | skyline boby:hug:nervous size=20
+That's not a person, said the cop. | close cop:fold:flat ; close boby:hug:cry word=cop
+And then the mayor had an idea. He'd always wanted the moon. | close mayor:think:grin time=night ; huge mayor:up:star thing=moon tface=calm tsize=15 time=night word=moon
+So he invited Boby to dinner. | shop mayor:cheer:grin,boss:stand:smug sign=DINNER thing=cake time=night
+You don't have to do anything, he said. Just stand there. | up boby:stand:happy,mayor:hips:grin time=night ; close mayor:whisper:smug time=night word=just
+And the bill came. It was longer than the street. | street chef:hold:nervous,cop:hold:shock thing=money time=night ; empty time=night word=longer
+One moon. Eleven billion dollars. To be paid by Friday. | huge x1:stand thing=moon tface=evil tsize=22 time=night feel=scary ; close boby:hold:blank time=night word=friday
+Boby sat down behind the hotel, and he cried. | listen boby:cry:sob,kid:stand:worried time=night feel=sad
+When he cries, the buses have to swim. | sea x3:hands:scream,x4:panic:scream time=dawn ; close boby:cry:cry time=dawn word=swim
+And Granny saw it from her window. | close granny:stand:worried time=day feel=sad
+And Granny got angry. | close granny:fold:mad feel=scary fx=shake
+Nobody had ever seen that before. The cop hid behind the mayor. The mayor hid behind the cop. | street cop:scared:nervous,mayor:scared:nervous ; crowd granny:walk:mad face=nervous word=mayor
+She put down her bag. She walked over to Boby's shoe. And she started to climb. | around boby:sit:dot face=shock ; close granny:up:serious word=climb
+Don't do it, shouted the mayor. You will be tall. | close mayor:shout:yell ; street mayor:hands:nervous,cop:stand:shock word=tall
+She climbed up his leg. She climbed up his shirt. She climbed up his gold chain. | up boby:stand:dot,x5:point:shock ; pocket boby:stand:shut,granny:up:serious word=chain
+It took her all night. She had a sandwich at the elbow. | pocket boby:stand:sleep,granny:hold:happy time=night ; thing nia:shrug thing=sandwich tface=happy time=night word=sandwich
+And when the sun came up, she was standing on top of his head. | skyline boby:stand:shock size=26 time=dawn feel=big ; close granny:hips:proud time=dawn word=standing
+And now, said Granny, who's the tallest person here? | close granny:shout:smug time=dawn feel=hush
+Nobody said anything. | crowd mayor:stand face=blank time=day feel=hush
+The cop got a ladder. He measured it. Then he measured it again. | close cop:up:sweat ; close cop:hold:shock word=again
+It was Granny. | close granny:cheer:star sfx=cheers
+Well, said the mayor. Then Granny pays. | street mayor:point:grin,boss:fold:smug
+How much do you have? | close mayor:talk:grin feel=hush
+And Granny opened her purse, very slowly. | close granny:hold:calm feel=hush
+There was one button in it. | thing granny:shrug:happy thing=button tface=happy tmove=pop
+That's all? shouted the mayor. | close mayor:shout:yell fx=shake
+The law says the tallest one pays, said Granny. It doesn't say how much. | close granny:talk:smug ; street cop:think:shock,boss:hands:shock word=doesn't
+The cop read the law again. And then he took the button. | close cop:hold:serious ; thing cop:hold:happy thing=button tface=star word=button
+And that's how the moon was sold for one button. | huge granny:cheer thing=moon tface=star tsize=17 time=night feel=big
+And since that day, everybody pays for himself. | crowd nia:cheer face=happy time=day
+Dex had to sell all of his cars. He has a very small bicycle now. | many dex:cry:sob thing=car count=11 tface=flat tmove=walk ; close dex:stand:flat word=bicycle
+And Boby went and bought one taco. And he paid for one taco. | hero boby:hold:star thing=taco ; close boby:hold:star word=paid
+He says it was the best one he ever had. | beach boby:sit:happy,nia:sit:happy time=sunset feel=calm
+But the moon belongs to Granny now. | huge x1:stand:dot thing=moon tface=flat tsize=20 time=night feel=hush
+And this morning, everybody got a letter from her. | crowd x1:hold face=shock time=day ; street mayor:hold:scream,cop:hold:shock word=letter
+It's a bill. | close mayor:hold:sob fx=shake
+For looking at it. | huge mayor:hands:sob thing=moon tface=evil tsize=28 time=night fx=grow ; close granny:wave:smug time=night word=looking

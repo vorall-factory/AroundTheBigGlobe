@@ -1,26 +1,13 @@
-# Around the Big Globe (engine on DFZ-Supercharged)
+# Boby
 
-Educational travel channel: the cheapest and best places to retire, live or move abroad, hidden tribes and cultures,
-and things people don't know about the world.
+Funny block-style stories for the YouTube channel @BobysGang. Every story starts with "In this world" and one crazy rule. The bot does everything by itself:
+it takes a story (`scripts/`, and after the last one it writes its own), records the narrator, films it in a 3D city that is drawn by code, adds music and
+sounds, makes the thumbnail and posts it at its time.
 
-**Every day:** a 10-15 minute video at 5:00 AM New York + a Short 2 hours later, made the evening before (8:47 PM).
+- `SHOW_GUIDE.md` - the owner's rules
+- `config.yaml` - how many videos, how long, when, and if posting is on
+- `scripts/` - the stories: what is said, and which picture is shown
+- `studio/` - the city, the people, the things and the cameras
+- `engine/` - the bot
 
-## How a video is made
-1. **Topic** - searches YouTube for travel videos with **1,000,000+ views** and picks a similar subject (never a copy, never a repeat).
-2. **Facts** - only facts the writer is sure of; money as rounded ranges and "prices change".
-3. **Script** - warm American narrator (Kokoro "am_echo"), easy words, honest pros and cons, every people told with dignity.
-4. **Pictures** - every scene tries, in order: Pixabay video clip of the place -> Pixabay photo -> Flux picture
-   (own Cloudflare account) -> map / number card / globe drawn by code. A video is never stopped for a missing picture.
-   No clip or photo is used in two videos. Pixabay results must be tagged with the right place.
-   **Relevance guardrail:** before any clip or photo is used, Gemini LOOKS at the top results next to what the narrator
-   is saying and accepts only footage that clearly fits (same subject, right place) - never random animals, a dump,
-   an unrelated street or another country. If nothing fits, the scene gets a Flux picture made for it, or a map.
-   If Gemini can't look, a strict rule applies: tags must name the place AND the subject.
-5. **Thumbnail** - big Pixabay photo of the place (checked by Gemini too) -> Flux -> best picture from the video -> map.
-
-## Secrets (Settings -> Secrets and variables -> Actions)
-GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (DFZ-Supercharged), DRIVE_REFRESH_TOKEN, YT_REFRESH_TOKEN (Around the Big Globe
-channel), GEMINI_API_KEY, PIXABAY_API_KEY, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (the channel's own Cloudflare account).
-
-## Buttons (Actions -> Around the Big Globe daily video -> Run workflow)
-test (preview, no upload) - check (test every login) - publish_now - normal - remake.
+**Buttons (Actions):** "Make a Short by itself" with day `sample` and a story number saves a video in Drive to watch, and never posts it. "Check the keys" tests every login.

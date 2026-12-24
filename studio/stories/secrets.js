@@ -1,0 +1,155 @@
+// Every secret you keep makes you taller. Boby has never told anybody anything.
+import { T, sc, M, at, cv, rnd, sm, mix, clamp, back } from "../core.js";
+import * as c from "../city.js";
+import { halo } from "../kit.js";
+import { person, CAST, act, extra, sign } from "../people.js";
+const { G, bx, rx } = c, PI = Math.PI;
+const P = {}; for (const k of ["boby", "dex", "mayor", "wig", "doctor", "granny", "nia", "titan"]) P[k] = person(sc, CAST[k]);
+const X = Array.from({ length: 12 }, (_, i) => person(sc, extra(i + 1)));
+P.boby.head.rotation.order = "YXZ";
+const cone = (p, a, b, l, col) => { const m = new T.Mesh(new T.CylinderGeometry(a, b, l, 14), M(col)); m.castShadow = true; p.add(m); return m; };
+const mega = G(P.dex.arms[1].h, 0, -0.12, 0.1); { const m = cone(mega, 0.24, 0.06, 0.5, 0xff3a4a); m.rotation.x = 1.57 + 0.3; m.position.z = 0.25; }
+const bag = G(P.doctor.arms[0].h, 0, -0.3, 0); rx(bag, 0.4, 0.3, 0.2, 0, 0, 0, 0xffffff, 0.05); bx(bag, 0.2, 0.06, 0.21, 0, 0, 0, 0xff2a3a); bx(bag, 0.06, 0.2, 0.21, 0, 0, 0, 0xff2a3a);
+const bus = c.bus(), limo = c.car(0x101018, "limo"), cops = Array.from({ length: 7 }, () => c.car(0x14182a, "police")), heli = c.chopper(), boats = [0xff3a5a, 0xffc81a, 0x2a9af0, 0xffffff, 0x3ad07a].map((q) => c.speedboat(q));
+const can = G(sc); { const m = new T.Mesh(new T.CylinderGeometry(0.033, 0.033, 0.12, 24), M(0xffffff, { roughness: 0.3, metalness: 0.3, map: cv(512, 256, (g) => { g.fillStyle = "#7a2af0"; g.fillRect(0, 0, 512, 256); g.fillStyle = "#ffd02a"; g.fillRect(0, 170, 512, 24); g.fillStyle = "#fff"; g.font = "900 92px Montserrat"; g.fillText("FIZZ", 20, 130); g.fillText("FIZZ", 276, 130); }) })); m.castShadow = true; at(m, 0, 0.06, 0, can); const t = new T.Mesh(new T.CylinderGeometry(0.028, 0.033, 0.008, 24), M(0xd8dce8, { metalness: 0.8, roughness: 0.3 })); at(t, 0, 0.124, 0, can); }
+// green clouds, sound waves, letters Z
+const gas = G(sc); for (let i = 0; i < 12; i++) { const m = new T.Mesh(new T.SphereGeometry(1, 14, 10), new T.MeshStandardMaterial({ color: 0x8ae03a, transparent: true, opacity: 0.55, roughness: 1 })); gas.add(m); }
+const waves = Array.from({ length: 4 }, () => { const m = new T.Mesh(new T.TorusGeometry(1, 0.035, 8, 48), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, fog: false })); sc.add(m); return m; });
+const zs = Array.from({ length: 4 }, () => { const s = new T.Sprite(new T.SpriteMaterial({ transparent: true, fog: false, depthTest: false, map: cv(128, 128, (g) => { g.font = "900 110px Montserrat"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.strokeStyle = "#1a1040"; g.strokeText("Z", 64, 70); g.fillStyle = "#fff"; g.fillText("Z", 64, 70); }) })); sc.add(s); return s; });
+const pillow = rx(sc, 13, 2.2, 6, 0, 1.0, 0, 0xffffff, 0.9), blanket = rx(sc, 9, 0.35, 7, 0, 3.7, 0, 0x2ac0e0, 0.17);
+// the face in the sand
+const dune = person(sc, { ...CAST.titan, skin: 0xffe0a0, brow: "#d8a050", iris: "#2ab0d8", heavy: 10 }); dune.r.traverse((o) => { if (o.isMesh && o.material.map !== dune.ft) o.visible = false; });
+const dexPocket = rx(P.dex.torso, 0.3, 0.17, 0.12, 0.17, 0.2, 0.245, 0xffb81a, 0.03);
+const nose = rx(sc, 4.5, 3, 6, 0, 0.2, 0, c.sand.material, 1.2);
+const hush = G(sc);
+const lerpK = (a, b, u, d) => { const n = u / d; return a + (b - a) * back(0, 1, clamp(n)); };
+
+export const SHOTS = [
+  { n: "keep", from: [[0.9, 1.5, 4.6], [1.6, 1.4, 8.6]], look: [[0.2, 1.45, 0], [0.3, 2.5, 0]], fov: 50, sfx: [["inflate", 1.05]], mood: "fun" },
+  { n: "tell", on: 1, from: [[-1.1, 1.7, 4.4], [-0.5, 0.75, 2.7]], look: [[0, 1.4, 0], [0, 0.42, 0]], fov: 46, sfx: [["powerdown", 0.6]], mood: "fun" },
+  { n: "boby", on: 2, from: [[3.6, 1.5, 2], [3.6, 1.7, 3.5]], look: [[0.2, 1.5, -22], [0.4, 9.3, -22]], fov: 58, sfx: [["stomp", 0.05], ["horn", 0.5, 0.5]], mood: "fun" },
+  { n: "never", on: 2, word: "he", from: [[-5.5, 17, -4.5], [-4, 16.8, -5.5]], look: [0, 15.3, -22], fov: 44, sfx: [["zip", 0.5]], mood: "fun", y: 1590 },
+  { n: "dex", on: 3, from: [[1.5, 3.3, 4.4], [0.9, 3.1, 3.4]], look: [0, 2.35, 0], fov: 46, sfx: [["mega", 0.7]], mood: "fun", y: 1620 },
+  { n: "pocket", on: 3, word: "lives", at: -0.35, from: [[4.4, 11.6, -12.8], [3.8, 11.0, -14.2]], look: [2.7, 10.7, -19.5], fov: 42, sfx: [["pop", 0.1]], mood: "fun" },
+  { n: "bus", on: 4, from: [[4.6, 1.8, 6], [4.6, 1.8, 7]], look: [[-0.6, 9.0, -22], [-0.6, 8.0, -22]], fov: 62, sfx: [["busgo", 0.1], ["horn", 1.2]], mood: "fun" },
+  { n: "beach", on: 5, from: [[19, 13, 66], [13, 12, 62]], look: [[0, 2.5, 47], [0.6, 2.5, 45]], fov: 56, sfx: [["sea", 0], ["snore", 0.5], ["snore", 1.7]], mood: "calm" },
+  { n: "sneeze", on: 6, from: [[4, 15, -3], [3, 15, -4]], look: [0, 14.6, -22], fov: 48, sfx: [["sneeze", 0.3]], mood: "fun", y: 1620 },
+  { n: "alarms", on: 6, word: "every", from: [[-3.4, 1.4, 5], [-3.4, 2.2, 3]], look: [1.0, 2.6, -20], fov: 60, sfx: [["alarm", 0], ["alarm2", 0.15], ["crash", 0.1, 0.4]], mood: "fun" },
+  { n: "line", on: 7, from: [[5.4, 8.5, 8], [4.6, 7.0, 5]], look: [[0.6, 5.0, -20], [0.4, 5.6, -20]], fov: 58, mood: "fun" },
+  { n: "wig", on: 8, from: [[0.5, 1.9, -7.4], [0.3, 1.9, -8.2]], look: [0, 1.9, -12], fov: 48, sfx: [["pop", 0.55]], mood: "fun", y: 1600 },
+  { n: "grew1", on: 8, word: "boby", at: -0.1, from: [-4.2, 2.6, 2.5], look: [[0, 7.2, -22], [0, 8, -22]], fov: 56, sfx: [["inflate", 0]], mood: "fun" },
+  { n: "doctor", on: 9, from: [[-0.6, 1.9, -7.4], [-0.3, 1.9, -8.2]], look: [0, 1.8, -12], fov: 46, mood: "fun", y: 1600 },
+  { n: "grew2", on: 9, word: "boby", at: -0.1, from: [5.4, 2.6, 5], look: [[0, 8, -22], [0, 11.5, -22]], fov: 60, sfx: [["inflate", 0], ["creak", 0.3]], mood: "fun" },
+  { n: "granny", on: 10, from: [[0.5, 1.6, -7.4], [0.3, 1.6, -8.0]], look: [0, 1.5, -12], fov: 48, sfx: [["fart", 0.75]], mood: "fun", y: 1600 },
+  { n: "knew", on: 10, word: "boby", at: -0.1, from: [[-4, 15.6, -4], [-3.4, 15.6, -5]], look: [0, 14.5, -22], fov: 46, sfx: [["bonk", 0.1, 0.5]], mood: "fun", y: 1560 },
+  { n: "limo", on: 11, from: [[-3.5, 1.2, 24], [-3, 1.4, 22]], look: [[1.0, 2.6, 8], [0.6, 3.4, 8]], fov: 52, sfx: [["low", 0.2, 0.6], ["steps", 0.7]], mood: "night" },
+  { n: "tall", on: 11, word: "nobody", from: [[2.4, 0.9, 18.5], [2.0, 0.9, 17.4]], look: [[0, 2.8, 8], [0, 3.6, 8]], fov: 60, mood: "night" },
+  { n: "whisper", on: 12, from: [[-0.5, 5.2, 36], [-0.3, 5.0, 33]], look: [0.6, 4.2, 15], fov: 46, sfx: [["psst", 0.4]], mood: "night", y: 1560 },
+  { n: "heli", on: 12, word: "boby", at: -0.12, from: [[-10, 3, 74], [-11, 5, 82]], look: [[0, 12, 26], [-3, 33, 26]], fov: 70, sfx: [["inflate", 0.1], ["rumble", 0.1], ["bonk", 1.2], ["chop", 0]], mood: "night" },
+  { n: "biggest", on: 13, from: [[-30, 14, 132], [-22, 20, 126]], look: [[0, 32, 24], [0, 36, 24]], fov: 58, mood: "sad" },
+  { n: "crying", on: 13, word: "and", from: [[13, 61, 76], [10, 60, 72]], look: [0, 55.5, 32], fov: 42, sfx: [["splash", 0.7, 0.5]], mood: "sad", y: 1600 },
+  { n: "mountain", on: 14, from: [[4, 42, 60], [2, 44, 30]], look: [[0, 62, -330], [0, 64, -330]], fov: 44, mood: "scary" },
+  { n: "asleep", on: 14, word: "it's", at: -0.1, from: [[0, 84, -40], [0, 80, -75]], look: [0, 78, -330], fov: 50, sfx: [["rumble", 0], ["snore", 0.2, 1.3], ["low", 0.9]], mood: "scary" },
+  { n: "shoulder", on: 15, from: [[27, 51, 62], [25, 50.5, 58]], look: [11, 48.5, 27], fov: 40, mood: "night", y: 1500 },
+  { n: "nothing", on: 15, word: "tell", at: -0.15, from: [[-9, 57, 72], [-7, 56.5, 68]], look: [0.5, 55, 32], fov: 42, mood: "sad", y: 1600 },
+  { n: "breath", on: 16, from: [[-24, 4, 88], [-18, 6, 84]], look: [0, 38, 24], fov: 64, sfx: [["breath", 0.1]], mood: "calm" },
+  { n: "told", on: 16, word: "and", from: [[6, 54, 86], [4, 54, 98]], look: [0, 53, 30], fov: 46, sfx: [["roar", 0.35], ["thunder", 0.5, 0.6]], mood: "rush" },
+  { n: "police", on: 17, from: [[-6, 2.6, 5.2], [-9, 2.8, 5.4]], look: [[24, 3.0, 11], [20, 2.6, 11]], fov: 54, sfx: [["siren", 0], ["siren", 1.3]], mood: "rush" },
+  { n: "step", on: 17, word: "boby", at: -0.35, from: [[-25, 2.0, 3.8], [-23, 2.4, 3.8]], look: [[4, 12, 15], [2, 14, 15]], fov: 76, sfx: [["stomp", 0.75], ["siren", 0]], mood: "rush" },
+  { n: "ran", on: 18, from: [[-1.4, 1.9, 6.4], [-0.8, 2.0, 7.6]], look: [0, 1.7, -12], fov: 56, sfx: [["panic", 0], ["horn", 0.4]], mood: "rush", y: 1500 },
+  { n: "boats", on: 18, word: "boats", at: -0.5, from: [[5, 4.6, 112], [4, 5, 116]], look: [0, 4.5, 70], fov: 56, sfx: [["wave", 0]], mood: "rush" },
+  { n: "fake", on: 18, word: "even", at: -0.08, from: [[-0.6, 1.7, 5.6], [-0.4, 1.7, 5.4]], look: [0, 1.5, 0], fov: 46, sfx: [["run", 0]], mood: "rush", y: 1560 },
+  { n: "smaller", on: 19, from: [[2.4, 3.6, 12], [0.7, 0.9, 3.2]], look: [[0, 7.2, -6], [0, 0.75, -2]], fov: 56, sfx: [["powerdown", 0.7], ["powerdown", 1.6]], mood: "sad" },
+  { n: "tiny", on: 19, word: "until", at: -0.1, from: [[0.7, 1.45, 2.7], [0.45, 1.4, 1.75]], look: [0.12, 1.14, 0], fov: 40, sfx: [["pop", 0.5]], mood: "sad", y: 1640 },
+  { n: "wakes", on: 20, from: [[0, 70, -60], [0, 76, -110]], look: [0, 78, -330], fov: 52, sfx: [["rumble", 0], ["low", 0.5], ["crash", 0.6, 0.5]], mood: "scary" },
+  { n: "empty", on: 21, from: [[1.5, 19, 22], [1, 13, 15]], look: [0, 4, -40], fov: 58, sfx: [["wind", 0]], mood: "hush" },
+  { n: "can", on: 21, word: "only", at: -0.25, from: [[2.0, 0.13, -2.78], [1.9, 0.11, -2.9]], look: [1.735, 0.078, -3.4], fov: 34, mood: "hush", y: 1560 },
+  { n: "sorry", on: 22, from: [[1.58, 0.14, -3.04], [1.61, 0.13, -3.1]], look: [1.7, 0.1, -3.4], fov: 34, sfx: [["shake", 0]], mood: "hush", y: 1620 },
+  { n: "bends", on: 23, from: [[1.86, 0.1, -2.78], [1.82, 0.09, -2.85]], look: [[1.62, 0.24, -3.4], [1.62, 0.24, -3.4]], fov: 56, sfx: [["rumble", 0], ["creak", 0.5]], mood: "scary", y: 1500 },
+  { n: "ear", on: 23, word: "whispered", at: -0.3, from: [[0, 3, 0], [0, 3, -3]], look: [0, 9.3, -34], fov: 50, sfx: [["psst", 0.3], ["wind", 0]], mood: "hush", y: 1640 },
+  { n: "past1", on: 24, from: [[-1.6, 0.9, 5.4], [-2.2, 2.0, 11]], look: [[0, 0.4, 0], [0.6, 4, 0]], fov: 58, sfx: [["inflate", 0.2]], mood: "rush" },
+  { n: "past2", on: 24, word: "towers", at: -0.45, from: [[-16, 12, 105], [-18, 26, 130]], look: [[0, 12, 24], [0, 44, 24]], fov: 58, sfx: [["inflate", 0], ["rumble", 0]], mood: "rush" },
+  { n: "past3", on: 24, word: "clouds", at: -0.45, from: [[-30, 60, 200], [-34, 105, 215]], look: [[0, 62, 24], [0, 118, 24]], fov: 54, sfx: [["whoosh", 0.1]], mood: "rush" },
+  { n: "eye", on: 24, word: "until", at: -0.1, from: [[-14, 128, 330], [8, 128, 300]], look: [0, 131, 0], fov: 46, sfx: [["low", 0.2]], mood: "big", y: 1500 },
+  { n: "smiled", on: 25, from: [[30, 132, 150], [22, 131, 135]], look: [-34, 131, 0], fov: 46, sfx: [["choir", 0.1]], mood: "big", y: 1560 },
+  { n: "back", on: 25, word: "and", from: [[0, 84, -80], [0, 82, -70]], look: [0, 76, -330], fov: 52, sfx: [["rumble", 0], ["snore", 0.7]], mood: "calm" },
+  { n: "home", on: 26, from: [[-4.4, 2.6, 6], [-3.8, 2.8, 4.5]], look: [[0, 7.4, -22], [0, 7.6, -22]], fov: 60, sfx: [["cheers", 0]], mood: "fun" },
+  { n: "ask", on: 26, word: "what", at: -0.15, from: [[0.3, 2.6, -11.2], [0.2, 2.3, -10.4]], look: [0, 1.45, -5.6], fov: 52, mood: "fun", y: 1560 },
+  { n: "wont", on: 27, from: [[-5, 16.6, -4], [-4.2, 16.4, -5]], look: [0, 15.2, -22], fov: 46, sfx: [["zip", 0.4]], mood: "fun", y: 1600 },
+  { n: "notdex", on: 27, word: "not", at: -0.12, from: [[4.4, 11.6, -13.4], [4.0, 11.3, -14.2]], look: [2.7, 10.7, -19.5], fov: 42, sfx: [["mega", 0.1, 0.6]], mood: "fun" },
+  { n: "awake", on: 28, from: [[5, 7, 5], [4.4, 7.4, 3]], look: [0, 8.2, -22], fov: 50, sfx: [["cricket", 0]], mood: "night" },
+  { n: "sand", on: 28, word: "beach", at: -0.25, from: [[0, 44, 88], [0, 36, 72]], look: [0, 0, 41], fov: 54, sfx: [["rumble", 0.3], ["low", 1.1, 1.2]], mood: "scary", y: 1660 },
+];
+const K = 7, N = 0.8, HI = 2.15;
+export function pose(s, t, u, e, d) {
+  const n = s.n; let time = "day", focus = [0, 4, -10], area = 30, tr = "go", clear = 30, shake = 0, size = 1, near = 0.3, edge = 0.2, fog = 620, lk, fr;
+  for (const q of [...Object.values(P), ...X]) q.r.visible = false;
+  for (const q of [bus, limo, heli, can, gas, pillow, blanket, nose, dune.r, ...cops, ...boats, ...waves, ...zs]) q.visible = false;
+  mega.visible = bag.visible = false; P.wig.head.userData.wig.position.set(0, 0, 0); P.wig.head.userData.wig.rotation.z = 0; c.hut.visible = true; c.TRAFFIC.forEach(([q]) => q.rotation.set(0, 0, 0)); c.HEAD.emissiveIntensity = 0.5;
+  P.dex.l.forEach((l) => (l.h.visible = true)); dexPocket.visible = false; P.titan.torso.children.forEach((m) => (m.visible = true)); P.titan.l.forEach((l) => (l.h.visible = true)); P.dex.r.parent !== sc && sc.add(P.dex.r); P.boby.r.parent !== sc && sc.add(P.boby.r); P.boby.B.rotation.set(0, 0, 0);
+  const put = (q, x, y, z, k, ry, o = {}) => { q.r.visible = true; q.r.position.set(x, y, z); q.r.rotation.set(0, ry || 0, 0); q.r.scale.setScalar(k); act(q, t + (q.L * 40) % 3, { u, ...o }); return q; };
+  const B = P.boby, stand = (o = {}, k = K, z = -22) => put(B, 0, 0, z, k, 0, { do: "hips", ...o, pose: { spread: 0.36, ...(o.pose || {}) } });
+  const sits = (k, o = {}) => put(B, 0, -0.62 * k, -22, k, 0, { ...o, pose: { sit: 1, ...(o.pose || {}) } });
+  const pocketed = (o) => { B.torso.add(P.dex.r); const y = Math.max(0, 0.05 * Math.sin(t * 9)) * 0.25; P.dex.r.visible = true; P.dex.r.position.set(0.395, 0.86 * 0.6 - 0.075 + y, 0.36); P.dex.r.rotation.set(0, 0.15, 0); P.dex.r.scale.setScalar(0.175); act(P.dex, t, { u, ...o }); P.dex.l.forEach((l) => (l.h.visible = false)); };
+  const zzz = (x, y, z, k) => zs.forEach((q, i) => { const a = (t * 0.45 + i / 4) % 1; q.visible = true; q.position.set(x + k * a * 1.2 + 0.2 * k * Math.sin(a * 9), y + k * a * 2.2, z); q.scale.setScalar(k * (0.35 + 0.5 * a)); q.material.opacity = Math.sin(a * PI); });
+  const mount = (face, o = {}) => { put(P.titan, 0, -172 + 1.5 * Math.sin(t * 1.2) + (o.up || 0), -330, 110, 0, { do: "stand", face, ...o }); P.titan.head.children.forEach((m) => { if (m.material?.map === P.titan.ft) m.visible = face != "none"; }); fog = 1500; };
+  const crowd = (list, f) => list.forEach(([x, z, ry], i) => { const [q, o] = f(i); put(q, x, 0, z, N * q.size, ry, o); });
+
+  if (n == "keep") { const k = lerpK(N, 1.95, u - 1.0, 0.9); put(P.nia, 0.35, 0, 0, u < 1.0 ? N : k, -0.1, { do: u < 1 ? "stand" : "hands", face: u < 1 ? "shock" : "proud" }); put(X[1], -0.75, 0, 0.25, N, 0.95, { do: "whisper", face: "nervous", talk: 1 }); put(X[4], -4, 0, -6, N, 0.7, { do: "walk" }); put(X[6], 4.4, 0, -9, N, -0.6, { do: "walk" }); focus = [0, 1, 0]; area = 9; clear = 9; near = 0.1; }
+  if (n == "tell") { const k = mix(N, 0.2, sm(0.35, 1.5, u)); put(P.dex, 0, 0, 0, k, 0, { do: "talk", face: "grin", talk: 1 }); put(X[2], -1.05, 0, -0.8, N, 0.5, { do: "hands", face: "shock" }); put(X[3], 1.1, 0, -0.9, N, -0.5, { do: "stand", face: "dot", look: [-0.5, 0.8], nod: 0.25 * sm(0.5, 1.4, u) }); focus = [0, 1, 0]; area = 8; clear = 9; near = 0.1; }
+  if (n == "boby") { stand({ face: "proud", nod: 0.12 }); pocketed({ do: "wave", face: "grin" }); area = 24; focus = [0, 6, -20]; shake = 0.8 * Math.max(0, 1 - u * 3); }
+  if (n == "never") { stand({ face: "smug", do: "hush", turn: -0.12 }); area = 20; focus = [0, 12, -22]; near = 0.5; }
+  if (n == "dex") { put(P.dex, 0.1, 1.63, -0.1, 0.6, 0, { do: "shout", face: "yell", talk: 1 }); mega.visible = true; const q = c.TRAFFIC[2][0]; crowd([[-1.5, 1.35, 2.6], [-1.6, -1.6, 0.9], [1.7, -1.5, -0.8], [0.4, -2.2, 0]], (i) => [X[[2, 6, 1, 7][i]], { do: ["hands", "stand", "cheer", "hands"][i], face: ["shock", "dot", "happy", "shock"][i] }]); focus = [0, 1, 0]; area = 8; clear = 9; near = 0.1; }
+  if (n == "pocket" || n == "notdex") { stand({ face: "smug", nod: 0.3 }); pocketed(n == "pocket" ? { do: "wave", face: "happy" } : { do: "panic", face: "cry" }); area = 14; focus = [2, 10, -20]; }
+  if (n == "bus") { stand({ do: "stand", face: "happy", nod: 0.5, pose: { spread: 0.4, lo: 0.25, ro: 2.4, ri: 0.3 * Math.sin(t * 9) } }); pocketed({ do: "cheer", face: "happy" }); bus.visible = true; bus.position.set(0, 0.03 * Math.sin(t * 20), mix(-48, 0, u / d)); area = 26; focus = [0, 6, -18]; clear = 70; }
+  if (n == "beach") { put(B, 0, 1.9, 58, K, 0, { do: "lie", face: "sleep" }); B.r.rotation.set(-PI / 2, 0, 0); B.r.position.y = 1.9; pillow.visible = blanket.visible = true; pillow.position.set(0, 0.6, 41.5); blanket.position.set(0, 4.05 + 0.12 * Math.sin(t * 2), 55.6); B.torso.scale.z = 1; zzz(4, 6, 42, 4); put(X[0], -8.5, 0, 50, N, 1.4, { do: "hips", face: "flat" }); put(X[5], -9.8, 0, 48.8, N, 1.4, { do: "shrug", face: "dot" }); focus = [0, 0, 48]; area = 26; }
+  if (n == "sneeze") { const a = sm(0.0, 0.42, u), b1 = sm(0.44, 0.54, u); stand({ face: u < 0.44 ? "puff" : "scream", nod: -0.35 * a + 0.75 * b1, do: "stand", pose: { lean: -0.12 * a + 0.32 * b1 } }); area = 20; focus = [0, 12, -22]; shake = b1 * (1 - sm(0.6, 1.2, u)); size = 3; }
+  if (n == "alarms") { tr = "still"; clear = 0; const on = (t * 5) % 1 < 0.5; c.HEAD.emissiveIntensity = on ? 9 : 0.4; stand({ face: "nervous", do: "shrug" }, K, -48); }
+  if (n == "line") { sits(K, { do: "whisper", face: "calm", nod: 0.35 }); B.r.position.z = -26; for (let i = 0; i < 12; i++) put(i == 3 ? P.wig : i == 5 ? P.doctor : i == 1 ? P.granny : X[i], 0.25 * Math.sin(i * 2), 0, -15 + i * 1.65, N, PI + 0.15 * Math.sin(i), { do: i % 4 == 1 ? "talk" : "stand", face: "calm" }); area = 24; clear = 60; focus = [0, 4, -14]; }
+  if (n == "wig" || n == "doctor" || n == "granny") {
+    sits(n == "wig" ? 7 : n == "doctor" ? 8 : 10, { face: "calm", nod: 0.4 }); B.r.position.z = n == "wig" ? -34 : n == "doctor" ? -42 : -52; clear = 100; area = 10; focus = [0, 1, -12]; near = 0.1;
+    if (n == "wig") { const w = P.wig.head.userData.wig, a = back(0.5, 0.75, u); put(P.wig, 0, 0, -12, N, 0, { do: "up", face: u < 0.5 ? "nervous" : "sweat", talk: u < 1.1, pose: { la: mix(2.6, 2.95, a), ra: mix(2.6, 2.95, a), le: 0.5, re: 0.5, li: 0.25, ri: 0.25 } }); w.position.y = 0.62 * a; w.rotation.z = 0.12 * Math.sin(t * 9) * a; }
+    if (n == "doctor") { put(P.doctor, 0, 0, -12, N, 0, { do: "shrug", face: "nervous", talk: 1 }); bag.visible = true; }
+    if (n == "granny") { put(P.granny, 0, 0, -12, N, 0, { do: "hands", face: u > 0.7 ? "shut" : "nervous", talk: u < 0.7 || u > 1.1 }); gas.visible = u > 0.72; gas.children.forEach((m, i) => { const a = clamp((u - 0.72) / 1.0), r = 0.25 + 0.9 * a; m.position.set(0.5 + r * Math.cos(i * 2.4) * 0.8, 0.6 + 0.9 * a * rnd(i) + 0.3 * Math.sin(i), -12.5 + r * Math.sin(i * 2.4) * 0.5); m.scale.setScalar((0.16 + 0.2 * rnd(i * 3)) * (0.5 + a)); }); }
+  }
+  if (n == "grew1") { sits(lerpK(7, 8.2, u - 0.08, 0.5), { do: "hands", face: "dot" }); put(P.wig, 0.6, 0, -12, N, PI + 0.3, { do: "stand", face: "calm" }); clear = 60; area = 24; focus = [0, 4, -20]; }
+  if (n == "grew2") { sits(lerpK(8.2, 12, u - 0.08, 0.7), { do: "hands", face: "shock" }); put(P.doctor, -0.6, 0, -10, N, PI - 0.3, { do: "run", face: "calm" }); clear = 60; area = 26; focus = [0, 5, -20]; shake = 0.4 * (1 - sm(0.2, 0.9, u)); }
+  if (n == "knew") { sits(11, { do: "stand", face: "flat", turn: -0.1, look: [0.2, 0.3] }); area = 24; clear = 60; focus = [0, 10, -20]; }
+  const beachB = (k, o = {}) => { put(B, 0, 0, 24, k, 0, { do: "stand", ...o }); };
+  if (n == "limo" || n == "tall") { time = "night"; const w = sm(0.5, 1.7, u); limo.visible = true; limo.position.set(-0.6, 0, 4.5); limo.rotation.y = PI / 2; put(P.mayor, n == "limo" ? mix(2.2, 0.8, w) : 0, 0, 8, 2.0, n == "limo" ? 0.15 : 0, { do: n == "limo" && w < 1 ? "walk" : "hips", face: n == "limo" ? "serious" : "smug", nod: 0.2 }); if (n == "tall") crowd([[-2.3, 9.2, 0.9], [2.6, 8.4, -1.0], [-3.2, 7.6, 1.1]], (i) => [X[[3, 6, 8][i]], { do: ["hands", "shrug", "stand"][i], face: "shock", nod: -0.5 }]); tr = "none"; focus = [0, 2, 8]; area = 13; near = 0.2; }
+  if (n == "whisper") { time = "night"; const k = 8; put(B, -2.6, -13.4, 15, k, 0.25, { face: u < 0.7 ? "calm" : "shock", tilt: -0.08 }); put(P.mayor, 3.4, 0, 16.6, 2.0, -1.2, { do: "whisper", face: "serious", talk: 1, pose: { lean: 0.2 } }); tr = "none"; focus = [0, 4, 16]; area = 14; }
+  if (n == "heli") { time = "night"; const k = lerpK(8, 19, u - 0.12, 1.15); beachB(k, { do: "hands", face: u < 1.25 ? "scream" : "dizzy", nod: 0.25 * sm(1.2, 1.3, u) }); heli.visible = true; const h = sm(1.2, 1.6, u); heli.scale.setScalar(1.7); heli.position.set(mix(-46, -11.5, clamp(u / 1.2)) - 9 * Math.max(0, u - 1.2), 41 + 7 * h, 34); heli.rotation.set(0, PI / 2, 0); heli.children[0].rotation.x = 0; heli.rotation.z = 7 * Math.max(0, u - 1.2); heli.userData.rotor.rotation.y = t * 30; put(P.mayor, 13, 0, 30, 2, -0.5, { do: "hips", face: "smug" }); focus = [0, 20, 24]; area = 50; shake = 0.7 * (1 - sm(1, 1.6, u)); size = 3; }
+  if (n == "biggest" || n == "crying") { time = "night"; beachB(26, { do: n == "biggest" ? "stand" : "hands", face: n == "biggest" ? "worried" : "sob", nod: 0.22, tilt: 0.06 }); if (n == "crying") act(B, t, { u, face: "sob", do: "stand", nod: 0.15, pose: { roll: 0.012 * Math.sin(t * 16) } }); focus = [0, 34, 24]; area = 60; near = 1; heli.visible = n == "biggest"; heli.scale.setScalar(1.3); heli.position.set(-24 + 6 * u, 48, 50); heli.rotation.set(0, 1.9, 0); heli.userData.rotor.rotation.y = t * 30; }
+  if (n == "mountain" || n == "asleep") { time = "night"; mount(n == "mountain" ? "none" : "sleep"); if (n == "asleep") zzz(24, 96, -270, 18); area = 120; focus = [0, 50, -330]; near = 1; shake = n == "asleep" ? 0.3 : 0; size = 4; }
+  if (n == "shoulder" || n == "nothing") { time = "night"; beachB(26, { face: n == "shoulder" ? "worried" : "sob", turn: n == "shoulder" ? 0.5 : 0.15, look: [0.9, 0.2] }); put(P.mayor, 16.5, 45, 28, 3.1, n == "shoulder" ? 0.1 : -1.1, { do: "talk", face: "smug", talk: 1 }); focus = [8, 46, 26]; area = 34; near = 1; }
+  if (n == "breath") { time = "dawn"; const a = sm(0.1, d, u); beachB(26, { do: "breath", face: "puff", nod: -0.28 * a, pose: { lean: -0.1 * a } }); B.torso.scale.set(1 + 0.16 * a, 1 + 0.05 * a, 1 + 0.35 * a); B.head.scale.set(1 / (1 + 0.1 * a), 1, 1 / (1 + 0.25 * a)); focus = [0, 34, 24]; area = 60; near = 1; }
+  if (n == "told") { time = "dawn"; const a = sm(0.2, 0.4, u); beachB(26, { do: a > 0.5 ? "shout" : "breath", face: a > 0.5 ? "yell" : "puff", talk: a > 0.5, nod: -0.1 }); waves.forEach((m, i) => { const q = (t * 1.4 + i / 4) % 1; m.visible = a > 0.5; m.position.set(0, 50.5, 42 + q * 40); m.scale.setScalar(4 + q * 26); m.material.opacity = 0.7 * (1 - q); }); focus = [0, 40, 24]; area = 60; near = 1; shake = a * 0.6; size = 5; }
+  if (n == "police" || n == "step") { time = "dawn"; tr = "none"; cops.forEach((q, i) => { q.visible = true; const x = n == "police" ? 40 + i * 5.5 - u * 17 : 30 + i * 8 - u * 24; q.position.set(x, 0.05 * Math.abs(Math.sin(t * 15 + i)), [8.2, 11.6][i % 2]); q.rotation.y = -PI / 2; q.userData.siren.forEach(([m, h], j) => { const on = (t * 6 + j * 0.5 + i * 0.3) % 1 < 0.5; m.emissiveIntensity = on ? 6 : 0.4; h.visible = on; }); });
+    if (n == "step") { const k = 13, x = mix(12, -9, u / d); put(B, x, 0, 24, k, -PI / 2, { do: "shout", face: "yell", talk: 1 }); const a = sm(0.1, 0.8, u); B.r.rotation.y = PI + 0.5; B.r.position.set(3, 0, mix(26, 14, a)); B.l[0].h.rotation.x = -1.0 * Math.sin(PI * a) ; B.l[0].k.rotation.x = 0.7 * Math.sin(PI * a); B.l[1].h.rotation.x = 0.35 * Math.sin(PI * a); shake = 0.9 * Math.max(0, 1 - Math.abs(u - 0.85) * 3); }
+    focus = [0, 4, 11]; area = 34; }
+  if (n == "ran") { time = "dawn"; tr = "panic"; crowd(Array.from({ length: 9 }, (_, i) => [[-5.5, 5.2, -2.6, 2.9, -4.4, 4.6, -1.2, 1.4, 0.2][i], -9 + ((i * 3.7) % 8) + u * 5.5, 0]), (i) => [[P.nia, X[0], X[3], P.granny, X[5], X[8], X[2], P.wig, X[10]][i], { do: i % 2 ? "run" : "panic", face: i % 3 ? "scream" : "cry" }]); c.TRAFFIC.forEach(([q, i]) => { if (i < 16 && q.position.z > -14) q.visible = false; }); bus.visible = true; bus.position.set(0, 0.1 * Math.abs(Math.sin(t * 13)), -30 + u * 9); bus.rotation.z = 0.03 * Math.sin(t * 9); focus = [0, 1, -4]; area = 16; }
+  if (n == "boats") { time = "dawn"; boats.forEach((q, i) => { q.visible = true; q.position.set(-9 + i * 4.5, 0.5 + 0.5 * Math.abs(Math.sin(t * 6 + i * 2)), 72 + (i % 3) * 8 + u * 18); q.rotation.set(-0.12 - 0.06 * Math.sin(t * 6 + i), 0, 0); put([P.wig, X[4], X[1], X[7], P.nia][i], q.position.x, q.position.y + 0.75, q.position.z - 0.7, N, 0, { do: "panic", face: "scream" }); }); focus = [0, 0, 90]; area = 30; }
+  if (n == "fake") { time = "dawn"; put(P.doctor, 0, 0, 0, N, 0, { do: "run", face: "scream" }); bag.visible = true; put(P.granny, -1.8, 0, -2.6, N, 0, { do: "run", face: "grin" }); put(X[9], 2, 0, -3, N, 0, { do: "panic", face: "cry" }); c.TRAFFIC.forEach(() => 0); tr = "panic"; clear = 12; focus = [0, 1, 0]; area = 9; near = 0.1; }
+  if (n == "smaller") { time = "dawn"; tr = "none"; const a = u / d, st = a < 0.35 ? lerpK(6, 3, u, 0.5) : a < 0.62 ? lerpK(3, 1.5, u - 0.35 * d, 0.4) : lerpK(1.5, 0.5, u - 0.62 * d, 0.4); put(B, 0, 0, -2, st, 0, { do: "shout", face: "yell", talk: 1 }); focus = [0, 2, -2]; area = 16; near = 0.12; lk = [0, st * 1.3, -2]; fr = [0.8 * st, st * 1.15, -2 + st * 4.4]; }
+  if (n == "tiny") { dexPocket.visible = true; time = "dawn"; tr = "none"; put(P.dex, 0, 0, 0, N, 0.1, { do: "hips", face: "shock", nod: 0.35, look: [0.35, 0.9] }); P.dex.torso.add(B.r); B.r.visible = true; B.r.position.set(0.17, 0.13 + 0.02 * Math.sin(t * 5), 0.235); B.r.rotation.set(0, 0.1, 0); B.r.scale.setScalar(0.19); act(B, t, { do: "wave", face: "worried", talk: u > 0.7 }); focus = [0, 1, 0]; area = 6; near = 0.08; }
+  if (n == "wakes") { mount(u < 0.65 ? "sleep" : "serious", { up: 14 * sm(0.3, 1.6, u), look: [0, 0.5] }); area = 120; focus = [0, 50, -330]; near = 1; shake = 0.9; size = 4; }
+  if (n == "empty") { tr = "none"; mount("serious", { up: 14, look: [0, 0.8] }); area = 40; focus = [0, 2, -20]; }
+  if (n == "can" || n == "sorry") { tr = "none"; can.visible = n == "can"; can.position.set(1.795, 0.015, -3.4); can.rotation.y = 2.6; put(B, 1.7, 0.0, -3.4, 0.052, 0, { do: n == "can" ? "scared" : "wave", face: n == "can" ? "worried" : "nervous", nod: -0.12, talk: n == "sorry" && u > 1.2, pose: n == "sorry" ? { roll: 0.02 * Math.sin(t * 45) } : {} }); focus = [1.7, 0, -3.4]; area = 1.6; near = 0.02; size = 0.05; }
+  if (n == "bends" || n == "ear") { tr = "none"; const a = n == "bends" ? sm(0, 0.75, u) : 1; put(P.titan, 0, mix(14, -36.5, a), -34, 22, 0, { do: "stand", face: n == "ear" ? "worried" : "serious", talk: n == "ear", look: [0, 0.95], nod: 0.12 * a }); P.titan.torso.children.forEach((m) => (m.visible = m === P.titan.head)); P.titan.l.forEach((l) => (l.h.visible = false)); put(B, 1.68, 0.0, -3.4, 0.052, PI + 0.25, { do: "scared", face: "scream", nod: -0.5 }); focus = n == "bends" ? [1.7, 0, -3.4] : [0, 5, -26]; area = n == "bends" ? 1.6 : 26; near = 0.02; size = n == "bends" ? 0.05 : 1; shake = n == "bends" ? 0.5 * (1 - a) : 0; fog = 1200; }
+  if (n == "past1") { tr = "none"; put(B, 0, 0, 0, lerpK(0.052, 3.2, u - 0.25, 1.2), 0, { do: "hands", face: "shock" }); bus.visible = true; bus.position.set(4.2, 0, -5); focus = [0, 2, 0]; area = 16; near = 0.1; shake = 0.3; }
+  if (n == "past2") { beachB(lerpK(4, 30, u - 0.05, d * 0.9), { do: "cheer", face: "grin" }); focus = [0, 30, 24]; area = 70; near = 1; shake = 0.6; size = 4; }
+  if (n == "past3") { beachB(mix(30, 60, sm(0, d, u)), { do: "cheer", face: "happy" }); focus = [0, 80, 24]; area = 110; near = 2; fog = 1500; for (let i = 0; i < 1; i++); }
+  if (n == "eye" || n == "smiled") { put(B, 46, 0, 0, 60, -PI / 2 + 0.55, { face: n == "eye" ? "worried" : "happy" }); put(P.titan, -46, 4, 0, 60, n == "eye" ? PI / 2 - 0.55 : 0.75, { face: n == "eye" ? "serious" : u > 0.35 ? "happy" : "calm", tilt: n == "smiled" ? 0.1 : 0 }); area = 130; focus = [0, 110, 0]; near = 3; fog = 1600; }
+  if (n == "back") { const a = sm(0, 1.2, u); mount(u < 0.6 ? "calm" : "sleep", { up: mix(40, 0, a), tilt: 0.05 * Math.sin(t) }); zzz(24, 96, -270, 18); area = 120; focus = [0, 50, -330]; near = 1; }
+  if (n == "home" || n == "ask") { sits(K, { do: "stand", face: "sweat", nod: 0.35 }); pocketed({ do: "shrug", face: "dot" }); const L = [P.nia, P.doctor, P.wig, P.granny, X[0], X[3], X[5], X[8], X[2], X[10], P.mayor]; L.forEach((q, i) => { const a = -1.2 + (i % 6) * 0.48, r = i < 6 ? 5 : 7.4, x = Math.sin(a) * r * 0.82, z = -12.6 + Math.cos(a) * r * 0.95; put(q, x, 0, z, q === P.mayor ? 0.5 : N, PI + a * 0.7, { do: ["cheer", "talk", "hands", "wave", "talk"][i % 5], face: ["star", "happy", "shock", "grin", "yell"][i % 5], nod: -0.3, talk: i % 2 }); }); area = 22; clear = 60; focus = [0, 4, -14]; if (n == "ask") { [[P.nia, -0.75, -7.6], [P.doctor, 0.62, -7.4], [P.granny, -0.1, -8.3], [P.wig, 1.55, -6.6], [X[0], -1.7, -6.5], [X[5], 0.1, -6.2], [X[3], -0.9, -5.2], [X[8], 1.0, -5.0]].forEach(([q, x, z], i) => put(q, x, 0, z, N, PI, { do: ["talk", "hands", "wave", "cheer"][i % 4], face: ["shock", "star", "grin", "dot"][i % 4], nod: -0.05, talk: i % 2 })); [X[2], X[10], P.mayor].forEach((q) => (q.r.visible = false)); B.r.visible = false; near = 0.1; area = 10; focus = [0, 1, -7]; } }
+  if (n == "wont") { stand({ do: "hush", face: "smug", turn: 0.12 }); area = 20; focus = [0, 12, -22]; }
+  if (n == "awake") { time = "night"; sits(K, { do: "hug", face: "nervous", look: [0, 0.15], nod: 0.05, pose: { roll: 0.006 * Math.sin(t * 40) } }); pocketed({ do: "scared", face: "nervous" }); clear = 80; area = 26; focus = [0, 6, -20]; }
+  if (n == "sand") { time = "night"; const o = u > 1.15 ? 1 : 0; dune.r.visible = nose.visible = true; dune.r.scale.setScalar(36); dune.r.rotation.set(-PI / 2 + 0.03, 0, 0); act(dune, t, { face: o ? "blank" : "sleep", look: [0, 0.25] }); if (o) act(dune, 0.6, { face: "serious", look: [0.15 * Math.sin(t * 1.5), 0.6] }); const hh = 1.98 * 36; dune.r.position.set(0, -0.32 * 36 + 0.35, 41 + hh); nose.position.set(0, 0.1 + 0.25 * Math.sin(t * 1.6), 42.5); tr = "none"; shake = 0.5 * sm(1, 1.2, u); size = 2; c.hut.visible = false; area = 40; focus = [0, 0, 41]; edge = 0.5; }
+  if (n != "breath") { B.torso.scale.set(1, 1, 1); B.head.scale.setScalar(1); }
+  c.light(time, focus, area); sc.fog.far = fog; c.live(t);
+  const hl = c.HEAD.emissiveIntensity; c.traffic(t, tr, clear);
+  if (n == "alarms") { c.HEAD.emissiveIntensity = (t * 5) % 1 < 0.5 ? 9 : 0.4; c.TAIL.emissiveIntensity = (t * 5) % 1 < 0.5 ? 6 : 0.3; c.TRAFFIC.slice(0, 10).forEach(([q, i]) => { q.visible = true; q.position.set([4.6, -4.6][i % 2], 0, -1.5 - (i >> 1) * 6.2); q.rotation.set(0, i % 2 ? 0 : PI, 0); }); c.TRAFFIC.forEach(([q, i]) => { q.position.y = 0.22 * Math.abs(Math.sin(t * 13 + i)); q.rotation.z = 0.05 * Math.sin(t * 17 + i); }); }
+  if (n == "dex") { const q = c.TRAFFIC[2][0]; q.visible = true; q.position.set(0, 0, 0.1); q.rotation.set(0, PI / 2, 0); }
+  return { shake, size, near, edge, ...(lk ? { look: lk, from: fr } : {}) };
+}
+export const before = (cam, look) => c.facing(cam, look);

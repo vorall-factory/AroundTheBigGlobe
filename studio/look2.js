@@ -1,0 +1,4 @@
+import { sc, cam, gl } from "./core.js"; import { smooth } from "./smooth.js"; import * as c from "./city.js"; import { person, CAST, act } from "./people.js";
+const B = person(sc, CAST.boby), b = c.bus();
+window.draw = () => { const S = window.SHOW; c.light(S.time, S.at || [0, 5, -20], S.area || 40); c.traffic(3, "go", 40); c.live(1); B.r.visible = true; B.r.position.set(...(S.boby || [0, 0, -22])); B.r.scale.setScalar(S.k || 7); act(B, 1, { do: "hips", face: "grin", pose: { spread: 0.36 } }); b.visible = true; b.position.set(0, 0, -20); cam.fov = S.fov || 55; cam.near = 0.2; cam.far = 1200; cam.position.set(...S.from); cam.lookAt(...S.look); cam.updateProjectionMatrix(); c.facing(cam, S.look); gl.render(sc, cam); smooth(); return gl.domElement.toDataURL("image/jpeg", 0.92); };
+window.ready = 1;

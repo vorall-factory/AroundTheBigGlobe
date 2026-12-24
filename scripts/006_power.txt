@@ -1,0 +1,57 @@
+title: Everybody Got a SUPERPOWER Except Boby ⚡
+seconds: 170
+idea: In this world a superpower comes in the mail on your birthday. Boby opened his box, and there was only a note in it.
+thumb: boby:hold:sob thing=gift
+In this world, everybody gets a superpower for their birthday. | fly nia:cheer:star ; crowd x1:cheer face=star word=birthday
+It comes in the mail. One small box, at eight in the morning. | thing x2:cheer:star thing=gift tface=happy tmove=bounce ; close x2:hold:star word=eight
+Nia can fly. | fly nia:up:happy
+The cop can hear a cookie fall three streets away. | street cop:think:serious,x3:stand ; close cop:stand:dot word=three
+The mayor can make anybody clap. | close mayor:up:proud ; crowd mayor:hips face=flat do=cheer word=clap
+Dex can find any sock that was ever lost. It's not a great one, but he's very busy. | many dex:cheer:star thing=sock count=40 tface=happy ; close dex:shrug:happy word=great
+And Granny is invisible. This is a picture of Granny. | street nia:point:happy,kid:wave ; empty feel=hush word=picture
+Titan is the strongest man in the world. He tells everybody, twice. | skyline titan:hips:grin ; close titan:shout:yell word=tells
+And then it was Boby's birthday. | hero boby:cheer:star
+He put on a clean shirt. He sat next to the mailbox at four in the morning. | sleep boby:lie:star time=night ; around boby:sit:star time=dawn face=happy word=mailbox
+Eight o'clock. There it was. He opened it with one fingernail. | thing nia:cheer thing=gift tface=star tmove=shake time=day ; close boby:hold:star word=opened
+There was a note in it. It said, sorry. | close boby:hold:dot feel=sad ; hero boby:hold:blank word=sorry
+That was all. | empty feel=sad
+He turned it around. There was nothing on the back. | close boby:think:worried feel=sad
+Everybody was very nice about it. That was the worst part. | around boby:sit:sob face=worried ; street mayor:shrug:shut,nia:hug:worried word=worst
+The mayor made the whole city clap. | crowd mayor:up:proud face=dot do=cheer
+Somebody patted his shoe. He thinks it was Granny. | up boby:wave:cry,x4:stand ; close boby:stand:nervous word=thinks
+Only Titan laughed. He laughed for an entire afternoon. | skyline titan:cheer:grin ; close titan:point:grin word=entire
+A giant with no power, he said. You're just a tall guy. | hero titan:point:grin titan=9 ; close boby:stand:sob word=just
+So Boby went to find out for himself. Maybe he could fly. | top boby:up:serious,nia:cheer
+He couldn't. The bank will open again in the spring. | hero boby:lie:dizzy fx=boom ; close mayor:hands:sob word=spring
+Maybe he could breathe under water. | sea nia:stand:nervous,dex:point:shock
+He couldn't do that either, but now there's a lot more beach. | beach x3:cheer,x4:shrug ; close boby:stand:puff word=beach
+Maybe he could talk to animals. He asked a cow. The cow thought about it, and left. | listen boby:talk:star,x5:stand thing=cow ; thing x1:shrug thing=cow tface=flat tmove=walk word=thought
+In the evening, he sat on the beach, all alone. | beach boby:sit:sob time=sunset feel=sad ; close boby:sit:cry time=sunset word=alone
+And Nia came flying by. And right above him, she fell out of the sky. | fly nia:cheer:happy time=sunset ; fly nia:panic:scream time=sunset fx=boom word=fell
+She landed in his pocket. That's strange, said Nia. | pocket boby:stand:shock,nia:sit:dizzy time=sunset
+And then there was Granny. You could see her. She'd been sitting there the whole time, and she was eating his sandwich. | thing granny:sit:shock thing=sandwich tface=dot time=sunset tsize=1.3 ; close granny:hold:nervous time=sunset word=eating
+And they understood it. Next to Boby, nobody's power works. | listen boby:sit:shock,granny:point:shock time=sunset feel=hush ; skyline boby:stand:dot size=26 time=sunset word=nobody's
+So that's my power, said Boby. I break everybody else's. | close boby:talk:sob time=sunset feel=sad
+And he moved to the far end of the beach, where he wouldn't bother anyone. | sleep boby:lie:cry time=night feel=sad
+That night, Titan had an idea. It was a bad one. | close titan:think:grin time=night feel=scary ; skyline titan:up:yell time=night word=bad
+Why should the strongest man share a city with all these little people? | hero titan:hips:mad titan=11 time=night
+He picked up the bank. He picked up the bridge. He put it all on one big pile, and then he sat on it. | run mayor:panic:scream time=night fx=shake ; skyline titan:sit:proud time=night fx=boom word=sat
+The cop came. Titan sneezed. The cop lives in another town now. | street cop:point:serious,x2:scared time=night ; fly cop:panic:scream time=night fx=sneeze word=sneezed
+The mayor made him clap. That was a mistake. | close mayor:up:nervous time=night ; hero titan:cheer:mad titan=11 time=night fx=shake word=mistake
+Eleven streets lost their windows. | run x1:panic:scream time=night feel=rush
+Get Boby, said a voice. Nobody was there. | street nia:hands:shock,mayor:scared time=night ; empty time=night feel=hush word=nobody
+And Boby came. He wasn't fast. He didn't have a plan. | skyline boby:walk:serious time=night ; bus boby:walk:serious time=night word=plan
+Titan picked up a whole skyscraper and held it over his head. Go home, tall guy. | skyline titan:up:yell time=night fx=shake ; close titan:shout:grin time=night word=home
+And Boby just took one more step. | hero boby:walk:calm time=night feel=hush
+And right then, Titan noticed that a skyscraper is very heavy. | close titan:up:dot time=night feel=hush
+Oh, said Titan. | close titan:up:sweat time=night fx=shake
+He put it down again, very, very slowly. Boby had to help him. | skyline boby:hold:serious,titan:hold:cry time=night
+And without his power, Titan was just a tall guy. | crowd nia:cheer face=happy time=dawn ; close titan:sit:cry time=dawn word=tall
+He had to carry everything back by hand. It took him until March. | hero titan:hold:sob titan=9 time=day ; street cop:point:happy,nia:fold:smug word=March
+Now Boby has a very important job. He sits in the middle of the city, and anybody who gets annoying has to come and sit next to him. | around boby:sit:proud face=flat ; close boby:sit:proud word=annoying
+Nobody has clapped for the mayor in weeks. | close mayor:sit:cry
+And Granny comes every day, for the sandwich. | thing granny:cheer:happy thing=sandwich tface=dot
+Then it was his birthday again. And there was another small box. | thing nia:hands:shock thing=gift tface=dot tmove=shake feel=hush ; close boby:hold:nervous word=another
+Sorry, it said. We forgot to send you the other half. | close boby:hold:dot feel=hush
+The other half of what? asked Dex. | pocket boby:stand:dot,dex:shrug:dot
+And then Boby's feet left the ground. | up boby:hands:shock,nia:point:shock feel=scary fx=shake ; fly boby:up:scream time=night fx=grow word=left

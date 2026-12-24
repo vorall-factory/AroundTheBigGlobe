@@ -1,0 +1,37 @@
+title: You ARE What You EAT 🍕
+seconds: 95
+idea: In this world you turn into your lunch for one hour. Boby loves pizza. Then one pigeon takes a bite of him.
+thumb: b2:hands:dizzy
+cast: b2=boby
+In this world, you turn into whatever you eat. | street nia:hold:happy,x2:stand ; thing x2:hands:shock thing=banana tface=flat tmove=pop fx=pop word=whatever
+This is Nia. She had a banana. | thing x3:shrug thing=banana tface=calm
+It only lasts one hour, so people plan their lunch very carefully. | shop chef:talk:serious,x4:think sign=LUNCH thing=egg ; thing x4:shrug:nervous thing=egg tface=dot word=carefully
+The mayor eats cake, because everybody likes cake. | thing granny:cheer thing=cake tface=happy tmove=dance
+The boss ate a phone once. He was very important for one hour. | street boss:talk:proud,x1:fold:flat ; thing x1:hands:dot thing=phone tface=flat tmove=shake word=important
+Dex ate a sock once, for five dollars. Somebody wore him. | close dex:talk:proud ; thing x5:stand:happy thing=sock tface=flat tsize=1.4 word=somebody
+And Titan eats fish sticks. The box said shark. | skyline titan:hips:mad ; huge x1:panic thing=shark tface=evil word=box
+Boby eats pizza. Every day, at noon. | hero boby:hold:star thing=pizza ; close boby:cheer:star word=every
+So every day, at noon, there's a pizza on the beach as big as a football field. | huge x3:wave,x4:stand thing=pizza tface=happy tsize=19 tmove=bounce feel=fun
+People bring chairs. It smells wonderful. And there's one rule. | beach granny:sit:happy,kid:cheer ; close cop:point:serious word=rule
+He makes a very good pizza. He is warm, and he never complains. | huge kid:cheer,mom:wave thing=pizza tface=star tsize=17 tmove=dance ; beach mom:sit:happy,x5:cheer:happy word=warm
+Nobody bites Boby. | huge cop:point,x2:stand thing=pizza tface=dot tsize=15 feel=hush
+But nobody told the pigeons. | thing cop:stand:dot thing=pigeon tface=flat tsize=1.5 ; many cop:hands thing=pigeon count=30 tface=flat word=pigeons
+One pigeon took one tiny piece of the crust. | thing x1:hands:shock thing=pigeon tface=happy tmove=bounce
+And you are what you eat. | close nia:hands:shock feel=scary
+So now there were two Bobys. | skyline boby:stand:shock,b2:stand:dizzy b2=26 fx=grow
+And one of them said, coo. | close b2:stand:dot b2=7 ; close boby:hands:shock word=coo
+Then all the other pigeons were hungry too. | many x3:panic thing=pigeon count=45 tface=star tmove=chase feel=rush
+Forty Bobys. They sat on the bank. They sat on the bridge. One sat on a statue, because that's what he always does. | skyline b2:sit:dot b2=26 ; thing mayor:hands:cry thing=statue tface=flat tsize=1.9 word=statue
+And they did what pigeons do. On everything. | run mayor:panic:sob feel=rush ; close mayor:stand:cry fx=shake word=everything
+The cop told them to stop. They looked at him with one eye, and then with the other. | up boby:stand:dot,cop:point:nervous ; close b2:stand:dot b2=7 word=looked
+The real Boby couldn't help. He was still a pizza. | huge nia:shout:cry,dex:shrug thing=pizza tface=flat tsize=15
+We have to feed them something small, said Nia. Something nobody wants. | street nia:think:serious,cop:stand:nervous ; close nia:point:smug word=nobody
+And everybody looked at Dex's socks. | crowd dex:stand:sweat face=flat ; close dex:hands:shock word=socks
+Forty giants ate forty socks. | hero b2:hold:happy b2=7 thing=sock sfx=pop
+And then it was very quiet. | many nia:fold:proud thing=sock count=40 tface=dizzy tmove=still feel=hush
+Nobody wanted to pick them up. The mayor said it was art. | many mayor:hold:sweat thing=sock count=40 tface=flat tmove=still ; close mayor:talk:nervous word=mayor
+One hour later, forty pigeons flew home. They don't talk about it. | many x4:wave thing=pigeon count=40 tface=shut tmove=float ; beach nia:hug,dex:cry word=talk
+And Boby woke up. He was missing one shoelace, and he was so hungry that he ate the first thing he saw. | sleep boby:lie:worried ; hero boby:hold:star thing=cauldron word=hungry
+It was Granny's soup. | close granny:talk:happy
+Granny, what's in the soup? | listen boby:sit:nervous,granny:stand:happy feel=hush
+Oh, said Granny. A little bit of everything. | close granny:shrug:smug ; huge granny:wave,nia:panic thing=monster tface=dizzy tsize=20 time=night fx=grow word=everything

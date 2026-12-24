@@ -1,0 +1,57 @@
+title: GRAVITY Takes a LUNCH BREAK 🙃
+seconds: 170
+idea: Every day at noon everything in the city floats away for one hour. Then one day, gravity doesn't come back.
+thumb: mayor:hands:scream
+In this world, gravity takes a lunch break. | fly x1:panic:scream ; many x2:panic:scream thing=cow count=16 tface=dot tmove=float word=lunch
+At twelve o'clock, it turns off. At one o'clock, it comes back. | thing cop:point:serious thing=clock tface=calm tmove=float ; many cop:hands thing=car count=14 tmove=fall fx=boom tface=dizzy word=comes
+So at one minute to twelve, everybody holds on to something. | crowd x3:hug face=nervous ; street mayor:hug:nervous,cop:hug:nervous word=something
+And then it all goes up. Cars. Cows. Somebody's pizza. | many x1:point:shock thing=car count=16 tface=dot tmove=float ; many x5:cry thing=pizza count=12 tmove=float tface=happy word=pizza
+The mayor wears fourteen gold medals. It has nothing to do with being proud. He just doesn't want to leave. | close mayor:hips:proud ; fly mayor:scared:nervous word=leave
+Dex is tied to Nia. Nia is tied to a hotel. | fly dex:panic:dizzy,nia:hold:mad ; close nia:fold:flat word=hotel
+And Granny just lets go. She thinks it's nice up there. | fly granny:up:happy ; fly granny:sit:star word=nice
+But you'd better be down again before one o'clock. | close cop:point:serious feel=scary ; street x2:lie:dizzy,x4:hands:shock fx=boom word=one
+There's only one man in this city who never goes up. | hero boby:hips:proud ; skyline boby:stand:proud word=never
+Boby is too heavy. So at noon, everybody holds on to Boby. | around boby:sit:happy face=happy ; pocket boby:stand:happy,dex:hug:happy word=everybody
+Two hundred people. Eleven dogs. And a cow. | thing boby:sit:proud thing=cow tface=happy ; many boby:stand thing=dog count=11 tface=happy word=dogs
+He can't move for an hour. He can't scratch his nose. He's never had lunch in his life. | close boby:stand:shut fx=shake ; hero boby:hold:sob thing=burger word=lunch
+Nobody ever asked him about that. | close boby:sit:worried feel=sad
+And then came the Monday when it was one o'clock, and nothing happened. | thing nia:think:nervous thing=clock tface=dot tmove=float feel=hush
+Two o'clock. Nothing. | fly x3:fold:flat feel=hush ; fly x4:shrug:worried word=nothing
+At three o'clock, they found a note. It was stuck to a lamp. | street nia:hold:shock,cop:think ; close nia:hold:dot word=stuck
+It said, I'm on holiday. Gravity. | close mayor:hands:scream feel=scary fx=shake
+At first, it was fun. The chef made round soup. The cats walked on the ceiling. | fly chef:cheer:happy feel=fun ; many x1:cheer thing=cat count=25 tface=happy tmove=float word=cats
+People played football upside down. Nobody could find the ball. | fly kid:cheer:happy ; fly x1:shrug:dot word=nobody
+But on Tuesday, the buses left. | many x2:run:cry thing=bus count=8 tface=flat tmove=float tsize=2.6 ; close x2:hands:sob word=left
+On Wednesday, the bank left. The mayor went after it. | fly mayor:run:scream feel=rush ; up boby:hands:shock,cop:point word=mayor
+And Boby was still holding everybody. He held the hotel with one hand, and the hospital with the other. | hero boby:up:sweat fx=shake ; skyline boby:up:sweat size=26 word=hospital
+On Thursday, his fingers started to hurt. | close boby:up:cry feel=sad
+And on Friday, the whole street came loose. With him on it. | run x3:panic:scream fx=shake feel=scary ; hero boby:hands:scream fx=boom word=him
+Why don't you let go? asked a kid. | up boby:up:sweat,kid:talk:calm feel=hush
+Boby had never let go of anything. | close boby:stand:dot feel=hush
+But somebody has to get it back. So he tied two hundred people to the last palm tree, and a cow. | around boby:sit:serious face=nervous ; thing kid:cheer thing=cow tface=flat word=cow
+He took a deep breath. He bent his knees. And for the first time in his life, Boby jumped. | hero boby:kneel:serious feel=hush ; skyline boby:jump:scream fx=boom word=jumped
+And he didn't come down. | fly boby:up:scream feel=big
+He went past Granny. She was knitting. | fly granny:wave:happy,boby:up:dot
+He went past the bank. The mayor was still in it, counting. | fly mayor:hands:nervous,boby:wave:nervous
+He went past the last cloud, and it got dark, and it got very quiet. | fly boby:up:nervous time=night feel=hush ; empty time=night word=dark
+And there was the moon. | huge boby:point thing=moon tface=shut tsize=20 time=night feel=calm
+And everything that ever flew away was there. Forty years of hats. Every balloon. A lot of cows. | many boby:hands thing=balloon count=45 tface=happy tmove=float time=night ; many kid:stand thing=cow count=25 tface=calm time=night word=lot
+And in the middle of it sat a small man with a tie. He looked very tired. | street boss:sit:sleep time=night feel=sad ; close boss:stand:worried time=night word=tired
+Are you gravity? asked Boby. | listen boby:sit:dot,boss:stand:worried time=night
+Do you know what I do? said the small man. I hold everything. Every cup. Every cow. All day long. | close boss:talk:sob time=night ; street boss:hands:cry time=night word=cow
+And nobody has ever said thank you. They only think of me when they fall on their face. | thing boss:cry:sob thing=egg tface=dizzy time=night ; close boss:cry:cry time=night word=face
+And Boby knew exactly what he meant. | close boby:stand:sob time=night feel=sad
+He sat down next to him. The moon went down a little on that side. | listen boby:sit:calm,boss:sit:cry time=night ; huge boss:stand thing=moon tface=dizzy tsize=18 time=night fx=shake word=moon
+Thank you, said Boby. | close boby:talk:happy time=night feel=calm
+And if you want, he said, I can do Tuesdays. | listen boby:talk:happy,boss:hands:shock time=night
+The small man cried a little. It was only one tear. | close boss:hands:sob time=night feel=calm
+And it fell straight down. | empty time=night feel=hush sfx=pop
+And then everything else did, too. | many x1:panic:scream thing=cow count=30 tface=huge tmove=fall time=dawn fx=boom ; many x2:panic thing=bus count=8 tmove=fall tface=huge tsize=2.6 time=dawn word=else
+The bank came down on the wrong side of the street. Everybody likes it better there. | crowd mayor:shrug face=happy time=day fx=shake
+So now, gravity has Tuesdays off, and Boby holds the city. | skyline boby:up:proud size=26 ; around boby:sit:happy face=happy word=holds
+And every day at noon, two hundred people look up, and they say, thank you. | crowd x1:up face=happy feel=calm ; close boby:hold:star word=thank
+And he gets a sandwich. | thing granny:shrug thing=sandwich tface=happy ; hero boby:hold:star thing=sandwich word=sandwich
+Wait, said Dex. That's not Granny. Granny isn't back. | close dex:point:shock feel=hush ; street dex:hands:scream,nia:hands:shock word=isn't
+And everybody looked up. | crowd dex:point face=shock time=night feel=hush
+She's in his chair now. She says it's lovely. | street granny:sit:happy time=night ; close granny:wave:smug time=night word=lovely
+And she says the moon would like a day off, too. | huge nia:hands:shock,dex:panic:scream thing=moon tface=dot tsize=26 time=night fx=grow feel=scary
