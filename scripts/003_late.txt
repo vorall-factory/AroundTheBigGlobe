@@ -1,7 +1,7 @@
 title: Being LATE Makes You TINY ⏰
 seconds: 95
 idea: In this world you get smaller with every minute you are late. Boby has never been late in his life, until he stops to help a cat.
-thumb: boby:hands:scream thing=clock
+thumb: thing=clock tface=dizzy
 In this world, you get smaller with every minute you are late. | street nia:run:worried,x2:panic:scream fx=shrink ; thing x2:hands:shock thing=clock tface=evil tmove=bounce word=smaller
 Ten minutes late, and your cat looks at you differently. | thing x3:hands:nervous thing=cat tface=flat tsize=2.6 ; close x3:stand:dot word=differently
 That's why Dex is so small. He was late for his own birthday. | street dex:shrug:flat,nia:hands ; close dex:fold:mad word=late

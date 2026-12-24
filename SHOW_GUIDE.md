@@ -4,5 +4,5 @@
 - His look is approved ("perfect"): light tan skin, wild ginger hair, gold shades on top, sunset palm shirt, tattoos, gold watch, jeans, white high-tops. The cast looks like the people in `studio/people.js`.
 - The inspiration is the big block channels with crazy "what if" stories, bright pictures and one-word captions. Mirror the feeling only: never copy their stories, titles, characters or looks. No Roblox or other company's names, characters or logos.
 - The same narrator as our other channels, a little faster here (pace 1.45). He is raised over the other sounds; they are not turned down.
-- Thumbnails are scary or silly, whatever fits the story best.
+- The thumbnail is the WEIRDEST character on the screen in that story, one big face. Not picked for being scary or funny.
 - Nothing is posted before Jimmy says start.

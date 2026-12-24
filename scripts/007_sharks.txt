@@ -1,7 +1,7 @@
 title: SHARKS Can WALK on FRIDAY 🦈
 seconds: 170
 idea: Every Friday the sharks come out of the sea and walk around the city. It is safe, as long as nobody runs. Then Dex misses the bus.
-thumb: dex:hands:scream thing=shark tface=evil
+thumb: thing=shark tface=star
 In this world, sharks can walk. But only on Fridays. | many x1:panic:scream thing=shark count=14 tface=evil tmove=walk tsize=2 ; thing x2:scared:nervous thing=shark tface=happy word=fridays
 They come out of the sea at six in the morning, and they go home at midnight. | beach x3:hands:shock thing=shark tsize=1.3 time=dawn ; many x4:stand:dot thing=shark count=9 tface=calm tmove=walk tsize=1.8 time=day word=midnight
 In the beginning, everybody screamed. | run x1:panic:scream time=day

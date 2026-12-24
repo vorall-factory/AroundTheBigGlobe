@@ -173,7 +173,7 @@ RULES:
 - The picture shows exactly what the line says at that moment. If the line names somebody, he is in it. Take the thing that is closest to the words, never a random one.
 - One or two pictures for a line. Never the same view twice in a row. Big, close, from below, crowded, empty: always different.
 - The first picture is the strongest one. The last picture stays in your head.
-Return JSON: {{"thumb": "boby:hands:scream, or whoever has the silliest or scariest face in this story", "shots": ["the pictures of line 1", "the pictures of line 2", ... exactly {len(lines)} of them]}}"""
+Return JSON: {{"thumb": "the WEIRDEST character on the screen in this story, one big face: thing=... tface=... (a thing with a face), or titan:hands:dizzy. Not a normal person", "shots": ["the pictures of line 1", "the pictures of line 2", ... exactly {len(lines)} of them]}}"""
     for attempt in range(3):
         out = _ask(prompt, 0.7, "shots", True)
         got = [str(q).split(" | ")[-1] for q in out["shots"]] if isinstance(out["shots"], list) else []
@@ -184,8 +184,9 @@ Return JSON: {{"thumb": "boby:hands:scream, or whoever has the silliest or scari
         raise RuntimeError("the pictures do not fit the words")
     got += [""] * (len(lines) - len(got))
     seen = [[stories.shot(x) for x in g.split(";") if x.strip()] for g in got]
-    thumb = re.sub(r"[^a-z0-9:]", "", str(out.get("thumb") or "").lower().split(",")[0])
-    return story | {"thumb": {"view": "poster", "who": [thumb or "boby:hands:scream"]}, "cast": {}, "lines": [{"say": x, "shots": seen[i]} for i, x in enumerate(lines)]}
+    thumb = stories.shot("poster " + re.sub(r"[^a-z0-9:= ]", "", str(out.get("thumb") or "").lower()))
+    thumb = thumb if thumb.get("thing") in director.THINGS or thumb.get("who") and thumb["who"][0].split(":")[0] in director.CAST else None
+    return story | {"thumb": thumb, "cast": {}, "lines": [{"say": x, "shots": seen[i]} for i, x in enumerate(lines)]}
 
 
 def title(text: str) -> str:

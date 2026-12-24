@@ -1,7 +1,7 @@
 title: The TALLEST Person PAYS for Everything 💸
 seconds: 170
 idea: In this world the tallest person in the room pays for everybody. You can see the problem with Boby.
-thumb: boby:hands:sob thing=money
+thumb: thing=moon tface=huge
 In this world, the tallest person in the room pays for everything. | street x3:hands:shock,dex:point:grin thing=money ; close x3:hold:cry word=pays
 It's the law. Nobody knows who wrote it. He was probably very short. | close cop:point:serious ; close dex:shrug:smug word=short
 So nobody wants to be tall. People go shopping on their knees. | crowd x1:kneel face=nervous ; shop chef:stand:flat,x2:kneel:sweat sign=TACOS thing=taco word=shopping

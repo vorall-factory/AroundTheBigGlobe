@@ -1,7 +1,7 @@
 title: GRAVITY Takes a LUNCH BREAK 🙃
 seconds: 170
 idea: Every day at noon everything in the city floats away for one hour. Then one day, gravity doesn't come back.
-thumb: mayor:hands:scream
+thumb: thing=cow tface=dizzy
 In this world, gravity takes a lunch break. | fly x1:panic:scream ; many x2:panic:scream thing=cow count=16 tface=dot tmove=float word=lunch
 At twelve o'clock, it turns off. At one o'clock, it comes back. | thing cop:point:serious thing=clock tface=calm tmove=float ; many cop:hands thing=car count=14 tmove=fall fx=boom tface=dizzy word=comes
 So at one minute to twelve, everybody holds on to something. | crowd x3:hug face=nervous ; street mayor:hug:nervous,cop:hug:nervous word=something

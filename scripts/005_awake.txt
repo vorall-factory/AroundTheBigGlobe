@@ -1,7 +1,7 @@
 title: The LAST One AWAKE Gets the CITY 👑
 seconds: 95
 idea: In this world the last person who falls asleep owns the whole city for a day. Titan has been awake for nine days.
-thumb: titan:shout:yell time=night
+thumb: thing=crab tface=evil
 In this world, the last person awake every night owns the whole city the next day. | skyline boby:stand:sleep time=night size=26 ; close x2:stand:dizzy time=night word=owns
 On Monday, it was Nia. All the ice cream was free. | street nia:cheer:star,x1:cheer time=day ; crowd nia:dance face=star word=ice
 On Tuesday, it was the mayor. He put up nine statues of the mayor. | many mayor:hips:proud thing=statue count=9 tmove=still tface=flat tsize=2.4

@@ -41,9 +41,11 @@ def _who(asked, cast: dict) -> list[str]:
 
 def shot(asked: dict, story: dict, line: int) -> dict:
     s: dict = {"on": line, "view": pick(asked.get("view"), VIEWS, "street"), "who": _who(asked.get("who"), story["cast"])}
+    if s["view"] == "beach" and all(w.startswith("boby") for w in s["who"]):
+        s["view"] = "skyline"                                     # alone at the beach: from far enough away to see all of him
     if s["view"] in ("up", "listen", "around", "sleep", "bus", "pocket", "top") and not any(w.startswith("boby") for w in s["who"]):
         s["who"] = ["boby:stand"] + s["who"][:3]                 # these are always about him
-    if not s["who"] and s["view"] not in ("empty", "huge", "many", "thing", "crowd", "around", "run"):
+    if not s["who"] and s["view"] not in ("empty", "huge", "many", "thing", "crowd", "around", "run") and not (s["view"] == "poster" and asked.get("thing")):
         s["who"] = ["boby:stand"]
     if thing := pick(asked.get("thing"), THINGS, story.get("thing", "") if s["view"] in NEEDS else ""):
         s["thing"] = thing
@@ -61,6 +63,16 @@ def shot(asked: dict, story: dict, line: int) -> dict:
     if s["view"] == "shop" and not s.get("sign"):
         s["sign"] = "SHOP"
     return s
+
+
+def weirdest(story: dict) -> dict:
+    """OWNER RULE: the thumbnail is the weirdest character on the screen: a thing with a face, or Titan, before any normal person."""
+    shots = [q for l in story.get("lines") or [] for q in l.get("shots") or [] if isinstance(q, dict)]
+    faces = [q for q in shots if q.get("thing") in THINGS and q.get("tface")]
+    if faces:
+        best = max({q["thing"] for q in faces}, key=lambda n: sum((q["thing"] == n) * (3 if q["view"] == "huge" else 1) for q in faces))
+        return {"view": "poster", "thing": best, "tface": next((q["tface"] for q in faces if q["thing"] == best and q["tface"] in ("huge", "dizzy", "evil", "star")), "dizzy")}
+    return {"view": "poster", "who": ["titan:hands:dizzy" if any("titan" in str(q.get("who")) for q in shots) else "boby:hands:dizzy"]}
 
 
 def build(story: dict, lines: list[dict]) -> dict:

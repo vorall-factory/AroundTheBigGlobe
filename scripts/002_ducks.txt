@@ -1,7 +1,7 @@
 title: Every LIE Becomes a DUCK 🦆
 seconds: 95
 idea: In this world a duck shows up every time you lie. Boby never lies, until somebody bakes him a very bad cake.
-thumb: boby:hands:scream thing=duck tface=evil
+thumb: thing=duck tface=huge
 In this world, every time you tell a lie, a duck appears. | street nia:talk,x2:hands ; thing x2:hands:shock thing=duck tface=happy tmove=pop word=duck sfx=pop
 It doesn't bite. It just follows you around, so everybody knows. | many nia:walk:worried thing=duck count=7 tmove=walk tface=calm feel=fun
 This is Dex. Dex has ninety-one ducks. | street dex:hips:proud thing=duck count=3 tface=flat ; many dex:shrug thing=duck count=45 tmove=bounce tface=happy word=ninety-one

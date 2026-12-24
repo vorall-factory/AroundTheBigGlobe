@@ -1,7 +1,7 @@
 title: Everybody Got a SUPERPOWER Except Boby ⚡
 seconds: 170
 idea: In this world a superpower comes in the mail on your birthday. Boby opened his box, and there was only a note in it.
-thumb: boby:hold:sob thing=gift
+thumb: titan:hands:dizzy
 In this world, everybody gets a superpower for their birthday. | fly nia:cheer:star ; crowd x1:cheer face=star word=birthday
 It comes in the mail. One small box, at eight in the morning. | thing x2:cheer:star thing=gift tface=happy tmove=bounce ; close x2:hold:star word=eight
 Nia can fly. | fly nia:up:happy
@@ -21,7 +21,7 @@ The mayor made the whole city clap. | crowd mayor:up:proud face=dot do=cheer
 Somebody patted his shoe. He thinks it was Granny. | up boby:wave:cry,x4:stand ; close boby:stand:nervous word=thinks
 Only Titan laughed. He laughed for an entire afternoon. | skyline titan:cheer:grin ; close titan:point:grin word=entire
 A giant with no power, he said. You're just a tall guy. | hero titan:point:grin titan=9 ; close boby:stand:sob word=just
-So Boby went to find out for himself. Maybe he could fly. | top boby:up:serious,nia:cheer
+So Boby went to find out for himself. Maybe he could fly. | hero boby:up:serious
 He couldn't. The bank will open again in the spring. | hero boby:lie:dizzy fx=boom ; close mayor:hands:sob word=spring
 Maybe he could breathe under water. | sea nia:stand:nervous,dex:point:shock
 He couldn't do that either, but now there's a lot more beach. | beach x3:cheer,x4:shrug ; close boby:stand:puff word=beach

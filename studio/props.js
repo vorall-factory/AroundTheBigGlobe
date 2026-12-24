@@ -695,7 +695,7 @@ export function showProps(list, t, u, x0, side, speakOf) {
         z = (o.at?.[1] || 0) + side * d * size,
         r = 0,
         tx = 0,
-        turn = ry;
+        turn = o.turn ?? ry;
       const go = o.move;
       if (go == "bounce") y += Math.abs(Math.sin(t * 7 + f)) * 0.3 * size;
       if (go == "float") y += 0.12 * Math.sin(t * 2.2 + f) + 0.25, (r = 0.12 * Math.sin(t * 1.7 + f));

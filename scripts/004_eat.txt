@@ -1,7 +1,7 @@
 title: You ARE What You EAT 🍕
 seconds: 95
 idea: In this world you turn into your lunch for one hour. Boby loves pizza. Then one pigeon takes a bite of him.
-thumb: b2:hands:dizzy
+thumb: thing=banana tface=huge
 cast: b2=boby
 In this world, you turn into whatever you eat. | street nia:hold:happy,x2:stand ; thing x2:hands:shock thing=banana tface=flat tmove=pop fx=pop word=whatever
 This is Nia. She had a banana. | thing x3:shrug thing=banana tface=calm

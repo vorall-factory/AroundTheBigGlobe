@@ -1,7 +1,7 @@
 title: Everything You SAY Happens for REAL 😳
 seconds: 170
 idea: In this world your words come true, exactly the way you say them. That's why Boby hasn't said anything for six years.
-thumb: boby:hush:sweat
+thumb: thing=monster tface=dizzy
 In this world, everything you say happens. Exactly the way you say it. | street nia:talk:happy,x2:shout:shock ; close x2:hush:scream fx=shake word=exactly
 So nobody says that it's raining cats and dogs. Not after the last time. | many x1:panic:scream thing=cat count=22 tface=huge tmove=fall ; many x1:panic:scream thing=dog count=22 tface=happy tmove=fall word=dogs
 Nobody says that time flies. | many x3:run:cry thing=clock count=20 tface=happy tmove=float
