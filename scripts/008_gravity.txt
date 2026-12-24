@@ -36,7 +36,7 @@ He went past the bank. The mayor was still in it, counting. | fly mayor:hands:ne
 He went past the last cloud, and it got dark, and it got very quiet. | fly boby:up:nervous time=night feel=hush ; empty time=night word=dark
 And there was the moon. | huge boby:point thing=moon tface=shut tsize=20 time=night feel=calm
 And everything that ever flew away was there. Forty years of hats. Every balloon. A lot of cows. | many boby:hands thing=balloon count=45 tface=happy tmove=float time=night ; many kid:stand thing=cow count=25 tface=calm time=night word=lot
-And in the middle of it sat a small man with a tie. He looked very tired. | street boss:sit:sleep time=night feel=sad ; close boss:stand:worried time=night word=tired
+And in the middle of it sat a small man in a purple suit. He looked very tired. | street boss:sit:sleep time=night feel=sad ; close boss:stand:worried time=night word=tired
 Are you gravity? asked Boby. | listen boby:sit:dot,boss:stand:worried time=night
 Do you know what I do? said the small man. I hold everything. Every cup. Every cow. All day long. | close boss:talk:sob time=night ; street boss:hands:cry time=night word=cow
 And nobody has ever said thank you. They only think of me when they fall on their face. | thing boss:cry:sob thing=egg tface=dizzy time=night ; close boss:cry:cry time=night word=face
