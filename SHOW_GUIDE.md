@@ -7,3 +7,6 @@
 - The thumbnail is the WEIRDEST character on the screen in that story, one big face. Not picked for being scary or funny.
 - Posting is on since Dec 24, 2026 (Jimmy: "turn boby on please").
 - Long videos (3 a week: Mon, Wed, Fri) are finished Shorts put together, all different stories; nothing new is drawn. 8 to 10 minutes, give or take. The title always STARTS with "In This World" or "In This Town", and has a number (#1, #2 ...), never the name of a game. The thumbnail is four slanted pictures, no words about the stories on them. (Jimmy, Dec 25, 2026)
+
+## The guardrails (Jimmy, Dec 25, 2026)
+`engine/guard.py`, the same in all six bots. The numbers are locked: 10 Shorts a day, their lengths and hours, 3 long videos of 8 to 10 minutes, the narrator. When `config.yaml` says something else, nothing is posted. Bad words, brands, links, cruelty, romance, politics are never allowed, checked when a story is written and again right before YouTube. A second look checks every new story. Never more than 30 uploads in 24 hours. A rule changes only when Jimmy says so.
