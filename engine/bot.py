@@ -274,8 +274,8 @@ def save_story(story: dict, name: str) -> None:
 
 
 def describe(story: dict) -> str:
-    """What it is about, without the secret."""
-    return f"{story.get('idea', '').strip()}\n\nWhat would YOU do in this world? Tell Boby 👇"
+    """OWNER RULE (Dec 25, 2026): a Short has only its title, no description, like the biggest channels in this style."""
+    return ""
 
 
 def finish(day: str, place: int) -> int:
