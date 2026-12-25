@@ -6,4 +6,4 @@
 - The same narrator as our other channels, a little faster here (pace 1.45). He is raised over the other sounds; they are not turned down.
 - The thumbnail is the WEIRDEST character on the screen in that story, one big face. Not picked for being scary or funny.
 - Posting is on since Dec 24, 2026 (Jimmy: "turn boby on please").
-- Long videos (3 a week: Mon, Wed, Fri) are 8 to 10 minutes of finished Shorts put together, all different stories. Nothing new is drawn for them. (Jimmy, Dec 24, 2026) Made by `engine/long.py`.
+- Long videos (3 a week: Mon, Wed, Fri) are finished Shorts put together, different stories first; nothing new is drawn. Up to 30 minutes, from the 7th one on up to 1 hour. The title always has "In This World" or "In This Town" in it and a number (#1, #2 ...), never the name of a game. The thumbnail is four slanted pictures with two or three words under each. (Jimmy, Dec 25, 2026)
